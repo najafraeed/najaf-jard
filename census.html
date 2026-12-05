@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5c4d">
 <title>استمارة الجرد السكاني</title>
-<!-- استمارة الجرد السكاني (صفحة المواطن) v1.1 — 2026-12-05
+<!-- استمارة الجرد السكاني (صفحة المواطن) v1.3 — 2026-12-05
      فكرة وإعداد: رائد عبد الزهرة العبودي · جميع الحقوق محفوظة -->
 <style>
 :root{--c:#0f5c4d;--c2:#13775f;--bg:#eef3f1;--line:#cfdcd7;--mut:#5f6f69;--red:#b3261e;--amb:#8a5200}
@@ -17,34 +17,49 @@ main{max-width:760px;margin:0 auto;padding:10px 10px 120px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
 .card>h2{margin:0;padding:10px 14px;font-size:17px;background:#d9d9d9;color:#111;border-bottom:1px solid #bbb}
 .card>.in{padding:12px 14px}
+.card.idc{border:2px solid var(--c)}
+.card.idc>h2{background:var(--c);color:#fff;border-bottom:0}
 .intro{padding:12px 14px;line-height:1.9;font-size:15.5px}
 .intro .safe{background:#e9f4ff;color:#1d4e75;border-radius:9px;padding:7px 10px;margin-top:8px}
-.f{margin-bottom:12px}
+.f{margin-bottom:12px;border-radius:10px}
 .f>label{display:block;background:#ececec;border:1px solid #c9c9c9;border-bottom:0;border-radius:9px 9px 0 0;padding:5px 10px;font-size:14px;font-weight:700;color:#333}
 .f>label .rq{color:var(--red)}
 .f>label small{font-weight:400;color:var(--mut)}
 .f input,.f select{display:block;width:100%;border:1px solid #c9c9c9;border-radius:0 0 9px 9px;padding:12px;background:#fff;min-height:48px}
+.f .box2{border:1px solid #c9c9c9;border-radius:0 0 9px 9px;padding:8px 10px;background:#fff}
 .f input:focus,.f select:focus{outline:2px solid #2aa184}
 .f input.bad{border-color:var(--red);background:#fff6f5}
+.f.miss>label{background:#fde8e6;border-color:var(--red);color:var(--red)}
+.f.miss input,.f.miss select,.f.miss .box2{border-color:var(--red)}
+.miss2{outline:2px solid var(--red);outline-offset:2px;border-radius:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .inbtn{position:relative}
 .inbtn input{padding-left:122px}
+.inbtn.sm input{padding-left:62px}
 .inbtn button{position:absolute;left:6px;bottom:6px;height:38px;border:0;border-radius:8px;background:var(--c2);color:#fff;padding:0 12px;font-size:15px;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+.inbtn.sm button{background:#e2efe9;color:var(--c);font-weight:700;font-size:18px;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips button{border:1px solid #b9cbc4;background:#f4f8f6;border-radius:18px;padding:8px 14px;cursor:pointer;font-size:15.5px}
 .chips button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.chips.sm button{padding:6px 11px;font-size:14.5px}
+.other{margin-top:8px}
 .msg{font-size:14px;margin-top:5px;line-height:1.7;color:var(--mut)}
-.msg.ok{color:#1b7a3a}.msg.bad{color:var(--red)}.msg.warn{color:var(--amb)}
+.msg:empty{display:none}
+.msg.ok{color:#1b7a3a}.msg.bad{color:var(--red);font-weight:700}.msg.warn{color:var(--amb)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:0;background:var(--c2);color:#fff;border-radius:11px;padding:12px 16px;font-size:16px;cursor:pointer}
 .btn.sec{background:#e2efe9;color:var(--c)}
 .btn.red{background:#fde8e6;color:var(--red)}
 .btn.big{flex:1;padding:16px;font-size:18px;font-weight:700}
+.btn.wide{width:100%;padding:16px;font-size:18px;font-weight:700}
 .mem{border:1px solid #d8e3df;border-radius:12px;padding:10px;margin-bottom:10px;background:#fafcfb}
 .mem .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;color:var(--c)}
 .mem .hd button{border:0;background:#fde8e6;color:var(--red);border-radius:8px;padding:5px 10px;cursor:pointer}
 .mem .f{margin-bottom:8px}
-.thumb{max-width:160px;border-radius:8px;border:1px solid #ccc;margin-top:6px;display:block}
+.mbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mbtns button{border:1px solid #b9cbc4;background:#f4f8f6;border-radius:14px;padding:5px 10px;font-size:14px;cursor:pointer}
+.shot{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.shot img{width:150px;border-radius:8px;border:1px solid #ccc}
 .chk{display:flex;gap:10px;align-items:flex-start;line-height:1.7;font-size:15.5px}
 .chk input{width:24px;height:24px;flex:none;margin-top:3px}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);padding:10px;display:flex;gap:8px;justify-content:center;z-index:10}
@@ -64,17 +79,37 @@ main{max-width:760px;margin:0 auto;padding:10px 10px 120px}
 .rc .t{background:var(--c);color:#fff;text-align:center;padding:10px;font-weight:700;font-size:18px}
 .rc table{width:100%;border-collapse:collapse}.rc td{padding:8px 12px;border-top:1px solid #e1ebe7;font-size:16px}.rc td:first-child{color:var(--mut);width:38%}
 .prevsent{background:#e3f4e8;color:#1b5e33;border:1px solid #b7dfc3;border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.8;font-size:15.5px}
+.prevsent .row{margin-top:8px}
+/* الكاميرا والقص */
+#cam,#crop{position:fixed;inset:0;background:#000;z-index:60;display:none;color:#fff;touch-action:none}
+#cam.on,#crop.on{display:block}
+#camV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cropI{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+.frm{position:absolute;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);pointer-events:none}
+.frm i{position:absolute;border:2px dashed #ffd35c;border-radius:6px}
+.hint{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:700;text-shadow:0 1px 3px #000;padding:0 10px;pointer-events:none}
+.cbar{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;justify-content:space-around}
+.cbar button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:10px 14px;font-size:16px}
+#camShot{width:76px;height:76px;border-radius:50%!important;background:#fff!important;border:5px solid rgba(255,255,255,.5)!important;padding:0!important}
+#cropOk{background:#13775f!important;border-color:#13775f!important;font-weight:700;padding:12px 22px!important}
+#camErr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#000}
+#camErr.on{display:flex}
 footer{text-align:center;color:var(--mut);font-size:12.5px;padding:8px}
-@media(min-width:720px){.memgrid{display:grid;grid-template-columns:2fr 1fr .8fr 2fr 1.2fr;gap:0 8px}.mem .f{margin-bottom:4px}}
+@media(min-width:720px){.memgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 10px}.mem .f{margin-bottom:6px}}
 </style></head><body>
 <header><h1>📋 استمارة الجرد السكاني</h1><div class="mk" id="mkBan" hidden></div></header>
 <main id="app"></main>
 <footer>فكرة وإعداد: رائد عبد الزهرة العبودي · جميع الحقوق محفوظة</footer>
 <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
 <input type="file" id="galIn" accept="image/*" hidden>
+<div id="cam"><video id="camV" playsinline muted autoplay></video><div class="frm" id="camF"><i id="camG"></i></div><div class="hint" id="camHint"></div>
+ <div class="cbar"><button type="button" id="camX">إلغاء</button><button type="button" id="camShot" aria-label="التقاط"></button><button type="button" id="camGal">🖼 المعرض</button></div>
+ <div id="camErr"><div>تعذّر فتح الكاميرا داخل الصفحة.</div><div class="row" style="justify-content:center"><button type="button" class="btn sec" id="camErrX">إلغاء</button><button type="button" class="btn" id="camFb">📷 الكاميرا العادية</button></div></div></div>
+<div id="crop"><img id="cropI" alt=""><div class="frm" id="cropF"><i id="cropG"></i></div><div class="hint" id="cropHint"></div>
+ <div class="cbar"><button type="button" id="cropX">إلغاء</button><button type="button" id="cropRot">↻ تدوير</button><button type="button" id="cropOk">✓ اعتمد</button></div></div>
 <script>
 /* ======================= الإعدادات ======================= */
-/* عنوان سكربت الاستلام في Google (يُلصق هنا بعد نشر السكربت) */
+/* عنوان سكربت الاستلام في Google */
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyG91PJ1aahB_IyuLIf_NiX7ZJOKx5UZqWYQSJ1jUSDQZzs981iU6ctQv3DOXvyiKIsfA/exec";
 /* المخاتير: المحلة، الحي، المختار — رقم المختار في الرابط ?k=1 … ?k=14 بنفس الترتيب */
 const MUKH=[["102","حي السعد","جاسم حسن الشمرتي"],["102","حي المثنى","نعمة كاظم عبد عبود"],["102","حي المنتظر (أبو خالد)","نعمة كاظم عبد عبود"],
@@ -254,6 +289,130 @@ return{readFile,tryImage,grayFrom,loadTpl,chk,validate,_:{binarize,components,ch
 
 MRZ.loadTpl("0,0.793,0.711,RTZdghgfc[TRT]hllkjklh]TXgmf]YY]dlfY]jk\\USSU]kj^bljYSRSTZjlbeliWSRRSWileekhWSRRSVhlfflhVSRRRVhlgfliVRRRRUglgglhVSRRRVglgflhVSRRSVgmgeliWSRRRVgmfbkiXSRRSWhld_kiZSRRSYjka[hk^URRT]kj]Wclf^ZY^flfXSZflkjjllh]TRSY`cdfebZTR;1,0.772,0.456,TSTUW\\dghgbZTTV]cimmnng[VZcjmllklmf\\ajnnieeikmg\\elkd^[_hmmg^de^XWW^hmmi_XVTTUW_hmmf]SSTTUV_hmlg]SSSSTV^gllh]SSSSTV]gmmi^SSSSTU\\hnmi_SSSSTV]hmmi^SSSSTV^gmmi_SSSSTV^gmmh^SSSSTV^gmmh^SSSSTV]flni_SSSSTV^gmoi_SSSSTUY_ffb\\;2,0.797,0.644,VY_dghhe`ZUT_hmonmmmmf]Wclib]\\\\`ilg^\\^XUUTUXajleUUTTTTTV]ilhTTTTTTTV_klhTTTTTTU\\gmlbTTTTUV[gnog[TTTTXainoh]WTTU\\gnpmeZUTTU^jook_WTTTV\\hnme[UTTTT[fnmaWUTTTTTalncXUTTTTTTenl_VTTTTTTTfnkc\\[\\\\\\\\[Xfonmlmmmmmld_feefhhgghf_;3,0.758,0.700,bijiiiiiiidXcklllkkmnok[X[\\[[\\_flmhYTTTTUV_imh\\UTTTTV^jnh[UTTTTV^jnh]UTTTTU]imj`WUTTTTVfonlfaZVTTTVdijkmmg]VTTUVWY\\bjnh[TTTTTTUYbmlbTTTTTTTV]lmfTTTTTTTU\\lmeTTTTTTTV_mnd[ZVTTTV\\hnk^did^[ZajnncWemnmkkmnlcZUZ`eijjhd^WTT;4,0.758,0.706,UUUVZcjcXUUUUUUW_mobWUUUUUUYfoi[VUUUUUW_mocYVUUUUVYgok[VUUUUUV]noeXVUUUUVYepl_WVUUUUW^kpg[WXXWVUXcom`X[fi`WV^kpfZX]kpdXVeon_XW\\kobXVipmc`_clng`\\kqqooooononidiiiijknnmkeWXWXXY_joe[XUUUUVV\\kpcXVUUUUUV\\lqeXUUUUUUUYgk`WU;5,0.758,0.622,\\giiihijjif[`kllkjkkljg[alke^]\\\\\\ZXTbllaXVTTSSSSdll`VTSSSSSSelkc\\ZWUSSSSfllljifc_WTShlklllmmkaYT[\\\\]^^cimkcYSSTSSTX^fljaSSSSSSTW`lmfSSSSSSTV_llgSSSSSSTWallgSSSSSSU\\glkbSSSTUX`hlldYX[\\_bglmmdZTekllmmkgbXUSdiihfc]YUSSS;6,0.758,0.717,SSSSSVagf[TSSSSSW_kldWSSSSSU_jldXTSSSST\\imdYTSSSSTZhleYUSSSSSWclh]VUSSSSU^jliedb^WTSXelllmnnldYT\\ilkgccgllcXdllbYVVZclk`hmk[UTTV\\jmehmiXTTTUZimgimiYUTTU[jmgfmj[UTTU[kme_jlbXTUYcmk_Yemkd^]clnfXU\\fmmlklmg\\TSUYagiihbXTS;7,0.772,0.695,flmlkkkkkkjfiooonnnooqpk^`_^^__afnogWWWWWWX\\hql`VVVVVWZeqqdZVVVVWXamrj\\XVVVVW\\lql]WVVVVW[fqnaXWVVVVXcopfZWWVVVW[jpj]WVVVVVWaoqbYWVVVVWYgpn^XVVVVVWZiok[WVVVVVW\\kpjYWVVVVVW]mqjYWVVVVVW^nphYWVVVVVW]nrjYWVVVVVW[gjdXWVVVV;8,0.786,0.707,OQV_dggd]UQOQYflkijkkdXQTdli_Y[aikaSWfjcVSRWdkeUVekcVRRYfkdTT`kh^VW`jk^RPU`iifgjj_TPPRWcijjicUQPPS[gjjkjeYRPS^jlf]^fkh^S[hleXSTYdmh[ckiZSQQS[kkaglgUQPQRVgkfflgVQPPQWhlebkj[RPPS[jlcZhlg^YY^hmhZR\\hlkijklh]SPSX_dgge`XRO;9,0.788,0.711,SUYafiifaWUTU\\gmmlklle[UYfmja\\\\ajmeXblk^VTTW_ml`fmiYUTTUZjneglgWTTTTXimffmhXTTTUYimgclk\\UTTV]lme]jmdZUV[dmlbV`kmiffiklh[TX`imnmlllcXTTVZ_acilk]USSSTUVbkl`VTSSTTU]kngXTSSSSU[gnk^USSSST[fnl_UTSSSTWfnn`VTSSSSU]iibWTSSSS;L,0.700,0.730,WWWWWWWWWZdeVWWWWWWWZeoiVVWWWWX]hpriVWWWWYblrrl_WWWWZbnrrj_YWWW[enrpf]XWWX^iprlaZXWWZbkppj_ZWWWWenpnf^YWWWWWhopmd\\XWWVWW]fopme\\YWWWWW[cmrqh^YWWVWWY_iprmc[XWVWWX\\epspf]XWWWWX[enrqh]WWWWWWY_iqrhVVVVVWWX\\gojWVVVVVWWX[de");
 
+/* ===== قارئ الرقم العائلي — من تأليفنا، بلا مكتبات =====
+   يجد أسطر MRZ أولاً ليعرف اتجاه البطاقة، ثم يقرأ سطر «الرقم العائلي» المطبوع فوقها مباشرة.
+   الشكل المتوقع: ٤ أرقام، L، رقمان، M، ثم ١٠–١٢ رقماً. لا يُكتب شيء إن لم يطابق. */
+const FAM=(function(){
+const X=MRZ._;
+let T={};
+function locate(G0){const out=[];
+ for(const k of [0,1,3,2]){let G=X.rot90(G0,k),B=X.binarize(G),Ls=X.chains(X.components(B,G.w,G.h),G.h);if(!Ls.length)continue;
+  const lg=Ls.reduce((a,b)=>b.n>a.n?b:a),ang=Math.atan(lg.slope);
+  if(Math.abs(ang)>0.012){G=X.rotSmall(G,ang);B=X.binarize(G);Ls=X.chains(X.components(B,G.w,G.h),G.h)}
+  Ls=Ls.filter(L=>L.n>=24).sort((a,b)=>a.my-b.my);
+  for(let i=0;i+1<Ls.length;i++){const A=Ls[i],Bq=Ls[i+1],dy=Bq.my-A.my;if(dy<A.hmax*0.9||dy>A.hmax*3.2)continue;
+   const xs=A.ch.map(o=>o.cx),xmin=Math.min(...xs),xmax=Math.max(...xs);
+   out.push({G,B,A,xmin,xmax});break}}
+ return out}
+/* سطر الرقم العائلي: أقرب سطر فوق MRZ فيه ١٤–٢٢ رمزاً متجاوراً بارتفاع متقارب */
+function famLine(L){const{G,B,A,xmin,xmax}=L,H=A.hmax;
+ const y0=A.my-H*8.5,y1=A.my-H*1.6;
+ const cs=X.components(B,G.w,G.h).filter(o=>o.cy>y0&&o.cy<y1&&o.cx>xmin-H*2&&o.cx<xmax+H*2&&o.h>=H*0.6&&o.h<=H*1.9&&o.w<=o.h*1.5&&o.a>=12);
+ cs.sort((a,b)=>b.cy-a.cy);
+ const lines=[];for(const o of cs){let ln=lines.find(l=>Math.abs(l.cy-o.cy)<l.h*0.45);if(!ln){ln={cy:o.cy,h:o.h,c:[]};lines.push(ln)}ln.c.push(o)}
+ lines.sort((a,b)=>b.cy-a.cy);
+ for(const ln of lines){const c=ln.c.sort((a,b)=>a.x0-b.x0);const hs=c.map(o=>o.h).sort((a,b)=>a-b),hm=hs[Math.floor(hs.length/2)];
+  let runs=[],cur=[];
+  for(const o of c){if(Math.abs(o.h-hm)>hm*0.28){if(cur.length)runs.push(cur);cur=[];continue}
+   if(cur.length&&o.x0-cur[cur.length-1].x1>hm*0.7){runs.push(cur);cur=[]}cur.push(o)}
+  if(cur.length)runs.push(cur);
+  const r=runs.filter(x=>x.length>=14&&x.length<=22).sort((a,b)=>b.length-a.length)[0];
+  if(r)return{c:r,hm}}
+ return null}
+function glyphs(L,R){const{G,B}=L;const ys0=R.c.map(o=>o.y0).sort((a,b)=>a-b),ys1=R.c.map(o=>o.y1).sort((a,b)=>a-b);
+ const top=ys0[Math.floor(ys0.length/2)],bot=ys1[Math.floor(ys1.length/2)],pad=(bot-top)*0.12;
+ return R.c.map(o=>X.glyph(G,B,o.x0-1,o.x1+1,top-pad,bot+pad))}
+function cls(g,set){let best="",bs=-9;for(const ch of set){const t=T[ch];if(!t)continue;let r=0;for(let i=0;i<t.v.length;i++)r+=t.v[i]*g.v[i];r/=t.v.length;
+  const sc=r-1.2*Math.abs(g.hr-t.hr)-0.9*Math.abs(g.wr-t.wr);if(sc>bs){bs=sc;best=ch}}return{ch:best,sc:bs}}
+const DG="0123456789".split("");
+function readG(G0){for(const L of locate(G0)){const r=readL(L);if(r)return r}return null}
+function readL(L){const R=famLine(L);if(!R)return null;const gs=glyphs(L,R);if(gs.some(g=>!g))return null;
+ const n=gs.length;if(n<16||n>20)return null;
+ let s="",conf=1;
+ for(let i=0;i<n;i++){const set=i===4?["L"]:i===7?["M"]:DG;const r=cls(gs[i],set);s+=r.ch;conf=Math.min(conf,r.sc)}
+ const okL=cls(gs[4],DG.concat("L")).ch==="L",okM=cls(gs[7],DG.concat("M")).ch==="M";
+ if(!okL||!okM||conf<0.35)return null;
+ if(!/^\d{4}L\d{2}M\d{8,12}$/.test(s))return null;
+ return{fam:s,conf}}
+function readFile(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{let r=null;try{r=readG(X.grayFrom?X.grayFrom(im,1800):MRZ.grayFrom(im,1800));if(!r)r=readG(MRZ.grayFrom(im,1300))}catch(e){r=null}URL.revokeObjectURL(u);res(r)};
+ im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+function loadTpl(o){T={};for(const k in o){const q=o[k];const v=new Float32Array(q.q.length);for(let i=0;i<q.q.length;i++)v[i]=(q.q.charCodeAt(i)-63-32)/10;T[k]={v,hr:q.hr,wr:q.wr}}}
+return{locate,famLine,glyphs,readG,readFile,loadTpl,_T:()=>T}})();
+FAM.loadTpl({"2": {"q": "QQXchife`YSPV^innnmmldXR^knmifgjmibXenlg\\WZakkh^gmj`USTYfkkbZ[ZVRRSYglkbRRQQQRT\\kmg]RRRQRTWbllcWRRRRSW^jlg[TQPQRWbhlj]TSQQRVahih^VRRQQU_jjf]TSRRQS^gid[TRRRRS[gje[URRSSRXdigd`^^_^^Z`iigffgikkkdhnliiijkjlkbbfgfeddcccb]", "hr": 0.793, "wr": 0.935}, "3": {"q": "RSY`fijf]VSRU[glmnnnlbWT[gmkhfgjnk]U`mok_Y\\elkaV[cdaYVXbkkdWSUVVUUWcllbVRRSSTW]hlh[TQRRRV`jli_WTQQRSWfolg]VTQQRSV]`fli^XQQRRSUW\\ekg^QQRRRTTW`ikeUWXVTTUV`jkgahi_VTTWbkmfbkoh]WV\\gkkaZblmgacfjmgZTYfnnlnnmh]URTZdjllic[US", "hr": 0.793, "wr": 0.935}, "0": {"q": "NPV_ghge^UPOPUckllkljbVPR^jifbbfjh]TXfkg[TT\\gjeX^kkdVQQVcki^cljaTQQT`jjbekj_SPQS^jjdfjh]RPPS]ijffki\\RPPR]ijfejh\\ROOR]ijfdjh]ROOR^ijedji^SPPS^jicbjh_SPQT`ji`^iibUQRVdjh\\Yejg\\UV]hjeWT\\hjfbchji]SPT_hklllkaUPOPTZbggd\\TOO", "hr": 0.793, "wr": 0.935}, "M": {"q": "bff`MIIOdgfcgiidPIJRhjjhfggeRHJTfggfdgghXJKYhggeegeh]LL\\hefefe`g^NN_g`eggeZg`OPcf[dfgfWgeSSfgYegfeVejXWgcXfggfUbi[Zf`TdghgU]ja`h]TdfffSWiedhZTeffeRSggffUSffigSQdhgeQSefgfSPbggbNQegfdRN^gh_LQfhhfQL[km^LQij`^NKT`bVKO`_", "hr": 0.793, "wr": 0.957}, "8": {"q": "KLS]cdec]TNLNVdlmllljeZQUcjjd]]bhkdX]kidWQQWbji_`lh_ROPT`ijc\\ji`SOQUaij`VekeYRSYfkgZPWbhca`dhdYRLPYhjkjheZRNQ\\fjfccgkf\\R[ikdXRSYelg[ckj\\QNNR[ijcdii[PNNPZijeeji\\RNNP[ikfbji`UPOTaikc\\ijg_YXahjgZT]fkkjjlmf[RNPVahiigcWOM", "hr": 0.793, "wr": 0.934}, "7": {"q": "flmllkkkkljdlqnmmnooppojjnnmmmkkjjlj`bbcdcbdilkcUVWWWXYblj_XTUUVVX\\gmcYWUUUUV[fnh\\WVUUUUXammbYVUUUUV^jng[WUUUUUXcmmdYVUUUUV\\hnj^WUUUUUW`klf[WUTTUUYelkaXVUUUUUZhmj_XVUUUVV]kmh]XVUUUUW`lmfZWVTTUVWcppfYVVUUUVW`jjaXVVUUU", "hr": 0.776, "wr": 0.935}, "L": {"q": "gljZWVUUUUUUkpn\\WVVVUUUUkom]WVVVVVUVkon]XVVWVVVVkon^XVVWVVVVknn^XWVWWVVVjnn_XVVVVVVVjnn_YWWWVWVVjnn^YXWWVVVVjmm^YXXWVVVVjmm^YXXWVVVVjmm`ZYXWVVVWjnm_ZYWWWVVVjml^ZYWWVWWWimk`\\[ZYYXXXimkhfffffgfbionnopppoooidjkjjkkkjkjc", "hr": 0.793, "wr": 0.941}, "9": {"q": "MNT\\bfe`WOMMPVcklkkjeYPNVbklgeehkeWQ`jidYUX_hhbWglh[RQRWbih[jlh[RPQT`hf\\gkg[SPPSakj`clh^UQQWfmlb^jkga^^chjiaXbjlklkihiibSV^fklgabgg_PPSVXYXW_ii_OOQRRPQT`kk^Y_`\\TQRWfjgY_kke[VYbji]SZfjheeilleVQT\\fkkllkdWPONPWaeec\\TNNN", "hr": 0.81, "wr": 0.935}, "1": {"q": "PPQQSTX^fge^QQRRTW`inmjaRRSUZ`imkjg`TW[bgiklkjha\\ekmnlijkjhacnpniedhkjhbckic][^glkib[]ZWVV\\gljiaUUTUUW]hmkh`RRSTVW]hlki`RRSTUV\\hmkiaSRSTUV]imkibSSSTTU]hmjibSSTSTV^hlkh`RSSSTW_hljh`RRSSSV]hmjh`SSTSTU\\gmlg_RSSTTV[beb^Z", "hr": 0.806, "wr": 0.912}, "4": {"q": "TTTTTUgkkhVTTTTTTZkkkhVTTTTTWfkkkhVTTTTT`kjjkhVTTTTXhk`fkhVTTTTakjVfkhVTTTZij_TfkhVTTUckdUTfkhVTTYik\\TTfkhVTUdkbUTTfkhVT]jj[TTTfkhVThkh^]]]hki^]kkkkkkkkkkkkkkkkkkkkkkkk\\\\\\\\\\\\\\hki]\\TTTTTTTfkhVTTTTTTTTfkhVTTTTTTTTfkhVT", "hr": 0.772, "wr": 0.944}, "5": {"q": "TfjjjjjjjjeTUfjjjjjjjjeTWgjh`^^^^^\\SXhjgVRRRRRRRYijeTRRRRRRRZjjdTRSRRRRR\\jjd^gjif[SR]jjiijjjji\\R^jjjhddijjhY^hhf\\TT^ijj`RRRRRRRRajjfRRRRRRRR]jjgSUVTRRRR^jjgbef[RRRSbjjdbjjh\\UXbjji\\YhjjhehjjjdTRZgjjjjjiaURRRWaeggc]SRR", "hr": 0.789, "wr": 0.941}, "6": {"q": "PPPW`efe`WQPPR\\giiiiigZQPZiiigdhiifURciicWSXfih[XhigVPPPXZXT^iibQPPPPPPPbii_PTZZWQPPdii`]eiihbXPeiigiiiiiifVfiiiaVU[giiceiieSPPQ_iihciiaPPPP[iii`iibPPPP[iiiZiifTPPP^iihTeiibVSYfiibP\\iiigehiigXPS^giiiiig\\QPPQX`dfe`WQP", "hr": 0.807, "wr": 0.939}});
+
+/* ===== قارئ رقم بطاقة السكن (الجهة الخلفية) — من تأليفنا، بلا مكتبات =====
+   الرقم مطبوع بآلة ترقيم بأرقام عربية (٠٣٠٦٩١٦) بالحبر الأسود أعلى يسار الجهة الخلفية.
+   يعزل الحبر الأسود عن الأزرق (الكتابة اليدوية) والأخضر (الختم)، ثم يقرأ الأرقام.
+   الصفر العربي نقطة، فيُعرف بشكله وموضعه. لا يُكتب شيء إن لم يتأكد. */
+const HC=(function(){
+const GW=12,GH=20;let T={};
+function toCanvas(src,W){const s=W/(src.naturalWidth||src.videoWidth||src.width),c=document.createElement("canvas");c.width=W;c.height=Math.round((src.naturalHeight||src.videoHeight||src.height)*s);
+ c.getContext("2d").drawImage(src,0,0,c.width,c.height);return c}
+function mask(c,rx0,ry0,rx1,ry1){const W=c.width,H=c.height,x0=Math.round(W*rx0),y0=Math.round(H*ry0),x1=Math.round(W*rx1),y1=Math.round(H*ry1),w=x1-x0,h=y1-y0;
+ const d=c.getContext("2d").getImageData(x0,y0,w,h).data,lum=new Float32Array(w*h),ok=new Uint8Array(w*h);
+ for(let i=0,j=0;i<w*h;i++,j+=4){const r=d[j],g=d[j+1],b=d[j+2];lum[i]=0.3*r+0.59*g+0.11*b;
+  const blue=b>r+50&&b>g+35,green=g>r+25&&g>b+10;ok[i]=!blue&&!green?1:0}
+ const srt=Array.from(lum).sort((a,b)=>a-b),bg=srt[Math.floor(srt.length*0.7)];
+ /* عتبة محلية (برادلي) */
+ const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=lum[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+r}}
+ const R=Math.max(8,Math.round(H*0.035)),B=new Uint8Array(w*h);
+ for(let y=0;y<h;y++){const ya=Math.max(0,y-R),yb=Math.min(h,y+R+1);for(let x=0;x<w;x++){const xa=Math.max(0,x-R),xb=Math.min(w,x+R+1);
+  const m=(I[yb*(w+1)+xb]-I[ya*(w+1)+xb]-I[yb*(w+1)+xa]+I[ya*(w+1)+xa])/((xb-xa)*(yb-ya)),v=lum[y*w+x];
+  B[y*w+x]=ok[y*w+x]&&v<m*0.82&&v<bg*0.8?1:0}}
+ /* إغلاق صغير لسد الفراغات داخل الأرقام الباهتة */
+ const dil=(S)=>{const O=new Uint8Array(w*h);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;O[i]=S[i]|S[i-1]|S[i+1]|S[i-w]|S[i+w]}return O};
+ const ero=(S)=>{const O=new Uint8Array(w*h);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;O[i]=S[i]&S[i-1]&S[i+1]&S[i-w]&S[i+w]}return O};
+ const L=ero(ero(dil(dil(B))));
+ return{L,w,h,x0,y0}}
+function comps(M){const{L,w,h}=M,lab=new Int32Array(w*h),out=[];let n=0;const st=[];
+ for(let i=0;i<w*h;i++){if(!L[i]||lab[i])continue;n++;let o={x0:1e9,y0:1e9,x1:-1,y1:-1,a:0,px:[]};st.push(i);lab[i]=n;
+  while(st.length){const p=st.pop(),x=p%w,y=(p-x)/w;o.a++;o.px.push(p);if(x<o.x0)o.x0=x;if(x>o.x1)o.x1=x;if(y<o.y0)o.y0=y;if(y>o.y1)o.y1=y;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const q=Y*w+X;if(L[q]&&!lab[q]){lab[q]=n;st.push(q)}}}
+  o.w=o.x1-o.x0+1;o.h=o.y1-o.y0+1;o.cx=(o.x0+o.x1)/2;o.cy=(o.y0+o.y1)/2;if(o.a>=6)out.push(o)}
+ return out}
+function vec(o,w){const v=new Float32Array(GW*GH),bw=o.w,bh=o.h,S=new Set(o.px);
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){let s=0,n=0;const xa=o.x0+Math.floor(i*bw/GW),xb=o.x0+Math.max(Math.floor(i*bw/GW)+1,Math.ceil((i+1)*bw/GW)),ya=o.y0+Math.floor(j*bh/GH),yb=o.y0+Math.max(Math.floor(j*bh/GH)+1,Math.ceil((j+1)*bh/GH));
+  for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++){n++;if(S.has(y*w+x))s++}v[j*GW+i]=n?s/n:0}
+ let m=0;for(const q of v)m+=q;m/=v.length;let sd=0;for(const q of v)sd+=(q-m)**2;sd=Math.sqrt(sd/v.length)||1;for(let i=0;i<v.length;i++)v[i]=(v[i]-m)/sd;return v}
+/* سطر الرقم: أكثر مجموعة من الأرقام الطويلة على خط واحد، مع النقاط (الأصفار) بينها */
+function findLine(M){const cs=comps(M),H=M.h/0.42;/* ارتفاع البطاقة التقريبي */
+ const tall=cs.filter(o=>o.h>=H*0.04&&o.h<=H*0.17&&o.w<=o.h*1.1&&o.w>=o.h*0.08);
+ let best=null;
+ for(const a of tall){const g=tall.filter(o=>Math.abs(o.cy-a.cy)<a.h*0.35&&Math.abs(o.h-a.h)<a.h*0.35);if(g.length<3)continue;
+  g.sort((p,q)=>p.cx-q.cx);const hm=g.map(o=>o.h).sort((p,q)=>p-q)[Math.floor(g.length/2)];
+  /* نُبقي المتجاورة فقط */
+  const runs=[];let cur=[g[0]];for(let i=1;i<g.length;i++){if(g[i].x0-g[i-1].x1>hm*1.6){runs.push(cur);cur=[]}cur.push(g[i])}runs.push(cur);
+  const r=runs.sort((p,q)=>q.length-p.length)[0];const sc=r.length*1000+hm;if(r.length>=3&&(!best||sc>best.sc))best={g:r,hm,sc}}
+ if(!best)return null;
+ const g=best.g,hm=best.hm,top=Math.min(...g.map(o=>o.y0)),bot=Math.max(...g.map(o=>o.y1)),xl=g[0].x0,xr=g[g.length-1].x1;
+ const isDot=o=>!g.includes(o)&&o.h>=hm*0.15&&o.h<=hm*0.55&&o.w>=o.h*0.55&&o.w<=o.h*1.8&&o.a>=o.w*o.h*0.45&&o.cy>top+hm*0.2&&o.cy<bot-hm*0.05;
+ const cand=cs.filter(isDot);let items=g.map(o=>({o,dot:false}));
+ /* نضيف النقاط المتصلة بالسلسلة من الجهتين، واحدة بعد أخرى */
+ for(let k=0;k<12;k++){items.sort((p,q)=>p.o.cx-q.o.cx);const L0=items[0].o.x0,R0=items[items.length-1].o.x1;
+  const near=o=>!items.some(it=>it.o===o)&&((o.x1<=L0&&L0-o.x1<=hm*1.3)||(o.x0>=R0&&o.x0-R0<=hm*1.3)||(o.cx>L0&&o.cx<R0));
+  const addD=cand.find(near);if(addD){items.push({o:addD,dot:true});continue}
+  const addT=tall.find(o=>near(o)&&Math.abs(o.cy-(top+bot)/2)<hm*0.35&&Math.abs(o.h-hm)<hm*0.35);if(addT){items.push({o:addT,dot:false});continue}
+  break}
+ items.sort((p,q)=>p.o.cx-q.o.cx);
+ const seq=[items[0]];for(let i=1;i<items.length;i++){if(items[i].o.x0-seq[seq.length-1].o.x1>hm*1.6)break;seq.push(items[i])}
+ return{seq,hm}}
+function readCanvas(c){const M=mask(c,0,0.06,0.62,0.48);const L=findLine(M);if(!L)return null;
+ let s="",conf=1,marg=1;
+ for(const it of L.seq){if(it.dot){s+="0";continue}const v=vec(it.o,M.w),ar=it.o.w/it.o.h;let best="",bs=-9,sec=-9;
+  for(const d in T){const t=T[d];let r=0;for(let i=0;i<v.length;i++)r+=t.v[i]*v[i];r/=v.length;const sc=r-1.5*Math.abs(ar-t.ar);if(sc>bs){sec=bs;bs=sc;best=d}else if(sc>sec)sec=sc}
+  s+=best;conf=Math.min(conf,bs);marg=Math.min(marg,bs-sec)}
+ if(s.length<5||s.length>9||conf<0.55||marg<0.07)return null;
+ return{num:s,conf,marg}}
+function readSrc(src){const c=toCanvas(src,1000);let r=readCanvas(c);
+ if(!r){const c2=document.createElement("canvas");c2.width=c.width;c2.height=c.height;const x=c2.getContext("2d");x.translate(c.width,c.height);x.rotate(Math.PI);x.drawImage(c,0,0);r=readCanvas(c2)}
+ return r}
+function readFile(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let r=null;try{r=readSrc(im)}catch(e){r=null}URL.revokeObjectURL(u);res(r)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+function loadTpl(o){T={};for(const k in o){const q=o[k].q,v=new Float32Array(q.length);for(let i=0;i<q.length;i++)v[i]=(q.charCodeAt(i)-95)/10;T[k]={v,ar:o[k].ar}}}
+return{toCanvas,mask,comps,findLine,vec,readCanvas,readSrc,readFile,loadTpl}})();
+
+HC.loadTpl({"1": {"q": "TXbiiaWTTTTT\\fkkki^WTTTTikkkkkg_VTTTgkkkkkkg\\UTTYdkkkkkkeYTTTVbkkkkkj_UTTTWfkkkkkgZTTTT[hkkkkj_UTTTT]ikkkkg[TTTTWbkkkkjbTTTTUZhkkkkgTTTTTWdkkkkhTTTTTVajkkkjTTTTTV_hkkkgTTTTTV^gkkkeTTTTUW^fkkibTTTTTW^ekkg_TTTTUX_fkibYTTTTW[bgkf^VTTTUW[aff`YT", "ar": 0.321}, "2": {"q": "fhhbTSSSaiigillkXSSUhllkdlll^SSXklli^llli]YdlllfZillllkllll`WellllllllhYUallllllli\\TU^jllkhfcYTST[hlkdXTSSSSTZfljbVSSSSSTYcljcXSSSSSTYbkjdZTSSSSTYakje[USSSSUZajje\\USSSSUZaije]VSSSSUZ`ije^WSSSSVZ`hie^XSSSSVZ`gid^XSSSSV[`gid^YTSSSVZ_egc]XSSSS", "ar": 0.46}, "3": {"q": "Zgh^\\ej_VYcadnnmlnnlegmjjnnnnnnnnnncmnnnnnnnnnj[hnnnnnnlgc[V\\knnnj^YVVUUV_mnncVUUUUUUWhnniZVUUUUUU^lnmbWUUUUUUXenneYUUUUUUV]lnfZVUUUUUVZhni^VUUUUUUXdmkaXUUUUUUWajkbYVUUUUUV]gkcZVUUUUUV\\djd[VVUUUUV[chd[VUUUUUV[bfc[VUUUUUVZac`ZVUUUUUVZ^_]XVUU", "ar": 0.509}, "4": {"q": "QQQQTX^bc`\\XQQSX`eijgb\\XQS[cijjjhb\\WSYbijjjigaZUV]gjjifaYURQX_hjie[TQQQQV]gjif]VRQQQRXahjjhe]UQQQR\\gjjjibWQQQVdjjjjibVQQTajjjjjiaUQQ\\hjjjiaYTRQQdjjjg\\RQQQQQhjjjaSQQQQQQhjjjbTQQQQRRfjjjh_TSU[aa`ijjjjfegijhWejjjjjjjjjgQZgjjjjjjjhaQQXbgiihe`XS", "ar": 0.362}, "5": {"q": "LLMT]cc]TMLLLMT_fgge^TMLLP\\eggggd[PLMUbggggggaUMOZeggggggeZOR_gggggggg_RVcgge__eggbVZegg^QQ^ggeZ^gggYLMZggf^bgggXLLWgggaegggWLLVfggcegggVLLVgggdegggWLLWgggedgggZMMZgggdagggbWVbgggc^fgggffgggf^WdggggggggdXP^gggggggg^PLR`ggggggaSLLLQ[cffc\\QLL", "ar": 0.379}, "6": {"q": "imje][\\^bd^Ynooonmmmmmf_koooooooomd]amooooooolcZW[adfgdhnlbYVVVVVVVXfk`XVVVVVVVXgl^WVVVVVVVXil^WVVVVVVVYjk[VVVVVVVVZlk[VVVVVVVV\\nm]VVVVVVVV^on_VVVVVVVWaoobWVVVVVVWboofWVVVVVWW_nojZVVVVVVX^monaVVVVVVW^moneVVVVVVW]kookVVVVVVW\\ioneVVVVVVWZelbX", "ar": 0.492}, "7": {"q": "eggbSQQScggefjjjXQQXjjjf`jjj]QQ]jjj`ZijjaSSajjiZUejjfYYfjjeUS`jjjggjjj`SR[hjjjjjjh[RRXejjjjjjeWQQUbjjjjjjbUQQT^ijjjji^TQQS[gjjjjg[SQQSYejjjjeYRQQSXcjjjicXRQQRWaijjhaWRQQRV_hjjg`VRQQRV^gjjf^VRQQRU]eiie]URQQRU\\dihd\\URQQRU[chgc\\URQQRTY`ffaYTRQ", "ar": 0.444}, "8": {"q": "QQUZ`dd`ZUQQQRW\\bgfa[VRQQRW]chhb\\VRQQRW^diic]VRQQRW^ejje]WRQQRX_fjjf^WRQQSY`hjjh`XRQQSZbijjiaYSQQS[djjjjcZSQQT\\fjjjjf[TQQU_ijjjjh^UQQVbjjjjjjaVQQYejjjjjjeXQR\\ijjjjjjh\\RSajjjggjjjaSVfjjfYYfjjfV[ijjaRRajjiZ`jjj\\QQ\\jjj`fjjjWQQWjjjfeggbRQQRbffd", "ar": 0.443}, "9": {"q": "UUWaig\\VUUUUUV`jlle\\UUUUU\\illljcXUUUXglllllh]VUU`lliillkaWUUgleXZdkleXUUjk]UU\\klgZUUlkbWYdlli[UUjlkhjlllj\\UUflllllllk^UUZfkllllllcVUUX`fggkllfVUUUUVVV_jljYUUUUUUUWgll_UUUUUUUUdlldVUUUUUUU_llj\\UUUUUUU[klldUUUUUUUWglljUUUUUUUU`lldUUUUUUUUXfgY", "ar": 0.517}});
+
 const $=id=>document.getElementById(id);
 const AR="٠١٢٣٤٥٦٧٨٩",ar=n=>String(n==null?"":n).replace(/\d/g,d=>AR[d]);
 const en=s=>String(s==null?"":s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -261,20 +420,26 @@ const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 const fold=s=>en(String(s||"")).replace(/[ً-ْـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim();
 const clean=s=>en(s).replace(/\s+/g," ").trim();
 const digits=s=>en(s).replace(/\D/g,"");
-const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NOW=new Date().getFullYear();
 
 const EDU=["أمي","يقرأ ويكتب","ابتدائية","متوسطة","إعدادية","دبلوم","بكالوريوس","ماجستير","دكتوراه"];
-const ESTATE=["ملك","إيجار","زراعي","تجاوز"];
-const JOBS=["موظف","كاسب","ربة بيت","طالب","طالبة","متقاعد","عاطل","طفل","طفلة","عسكري"];
+const ESTATE=["ملك","إيجار","زراعي","تجاوز","دار دولة"];
+const JOBS=["موظف/ة","كاسب/ة","متقاعد/ة","ربة بيت","طالب/ة","عسكري/ة","عاطل/ة"];
+const MJOBS=["طفل/ة","طالب/ة","موظف/ة","كاسب/ة","ربة بيت","متقاعد/ة","عسكري/ة","عاطل/ة"];
 const REL=["زوجة","ابن","بنت","والد","والدة","أخ","أخت","زوج","جد","جدة","حفيد","حفيدة","زوجة ابن","قريب"];
-const WHO=[["self","رب الأسرة"],["mukhtar","المختار"]];
 
 const qs=new URLSearchParams(location.search);const K=Math.max(0,Math.min(MUKH.length,+qs.get("k")||0));
-const DKEY="cen2_draft";
-let st=LS.get(DKEY)||{h:{},m:[],who:{}};if(!st.h)st.h={};if(!st.m)st.m=[];if(!st.who)st.who={};
-let card=null;/* صورة الجهة الخلفية للبطاقة: {b64, url} — لا تُحفظ في المسودة */
+const DKEY="cen2_draft",RKEY="cen2_receipts",LKEY="cen2_last";
+let st=LS.get(DKEY),fromLast=false;
+const LAST=LS.get(LKEY);
+/* من نفس الهاتف: تفتح آخر استمارة أُرسلت لتعديل ما تغيّر (إلا إن طُلبت استمارة فارغة) */
+if(!st&&LAST&&LAST.data&&!qs.get("new")){st=JSON.parse(JSON.stringify(LAST.data));st.prevId=LAST.id;st.agree=false;fromLast=true}
+if(!st)st={h:{},m:[]};if(!st.h)st.h={};if(!st.m)st.m=[];
+let card=null;/* صورة الجهة الخلفية للبطاقة الوطنية: {b64,url} — لا تُحفظ في المسودة */
 if(K&&!st.h.mukhtar){const x=MUKH[K-1];st.h.mukhtar=x[2];st.h.curH=x[1];st.h.curM=x[0];st.h.k=K}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>LS.set(DKEY,st),300)};
+if(fromLast)LS.set(DKEY,st);
 
 /* ---------- نوافذ ---------- */
 function modal(html,btns,cls){return new Promise(res=>{const m=document.createElement("div");m.className="mask";
@@ -283,70 +448,87 @@ function modal(html,btns,cls){return new Promise(res=>{const m=document.createEl
 const say=(t)=>modal(esc(t),["حسناً"]);
 
 /* ---------- بناء الحقول ---------- */
+const lab=(k,label,o)=>`<label>${label}${o&&o.rq?' <span class="rq">*</span>':""}${o&&o.sm?` <small>${o.sm}</small>`:""}</label>`;
 function F(k,label,o){o=o||{};const v=st.h[k]||"";
- const inp=`<input id="h_${k}" data-h="${k}" value="${esc(v)}"${o.num?' inputmode="numeric"':""}${o.ph?` placeholder="${esc(o.ph)}"`:""}${o.list?` list="${o.list}"`:""} autocomplete="off" enterkeyhint="next">`;
- return `<div class="f" id="f_${k}"><label>${label}${o.rq?' <span class="rq">*</span>':""}${o.sm?` <small>${o.sm}</small>`:""}</label>${o.btn?`<div class="inbtn">${inp}${o.btn}</div>`:inp}${o.chips?`<div class="chips" data-for="${k}">${o.chips.map(c=>`<button type="button" data-chip="${k}" data-v="${esc(c)}" class="${v===c?"on":""}">${esc(c)}</button>`).join("")}</div>`:""}<div class="msg" id="m_${k}">${o.msg||""}</div></div>`}
+ const inp=`<input id="h_${k}" data-h="${k}" value="${esc(v)}"${o.num?' inputmode="numeric"':""}${o.attrs||""}${o.ph?` placeholder="${esc(o.ph)}"`:""} autocomplete="off" enterkeyhint="next">`;
+ return `<div class="f" id="f_${k}">${lab(k,label,o)}${o.btn?`<div class="inbtn${o.small?" sm":""}">${inp}${o.btn}</div>`:inp}<div class="msg" id="m_${k}">${o.msg||""}</div></div>`}
+function years(from){const a=[];for(let y=NOW;y>=from;y--)a.push(y);return a}
+function YS(k,label,from,o){const v=String(st.h[k]||"");return `<div class="f" id="f_${k}">${lab(k,label,o)}<select id="h_${k}" data-h="${k}"><option value="">— اختر السنة —</option>${years(from).map(y=>`<option value="${y}"${String(y)===v?" selected":""}>${y}</option>`).join("")}</select><div class="msg" id="m_${k}"></div></div>`}
+function CH(k,label,list,o){o=o||{};const v=st.h[k]||"",isOther=o.other&&v&&!list.includes(v);
+ return `<div class="f" id="f_${k}">${lab(k,label,o)}<div class="box2"><div class="chips">${list.map(c=>`<button type="button" data-chip="${k}" data-v="${esc(c)}" class="${v===c?"on":""}">${esc(c)}</button>`).join("")}${o.other?`<button type="button" data-chip="${k}" data-v="__o" class="${isOther||st.h[k+"_o"]?"on":""}">أخرى</button>`:""}</div>
+ ${o.other&&(isOther||st.h[k+"_o"])?`<input class="other" data-ho="${k}" value="${esc(isOther?v:"")}" placeholder="اكتب المهنة" autocomplete="off">`:""}</div></div>`}
 function mukhSel(){const i=MUKH.findIndex(x=>x[2]===st.h.mukhtar&&x[1]===st.h.curH);
- return `<div class="f"><label>المختار <span class="rq">*</span> <small>يملأ الحي والمحلة</small></label><select id="mkSel"><option value="">— اختر مختارك —</option>${MUKH.map((x,j)=>`<option value="${j}"${j===i?" selected":""}>${esc(x[2])} — ${esc(x[1])} ${ar(x[0])}</option>`).join("")}</select></div>`}
-function memHtml(m,i){return `<div class="mem" data-i="${i}"><div class="hd"><span>الفرد ${ar(i+1)}</span><button type="button" data-rm="${i}">✕ حذف</button></div><div class="memgrid">
+ return `<div class="f" id="f_mukhtar">${lab("mukhtar","المختار",{rq:1,sm:"يملأ الحي والمحلة"})}<select id="mkSel"><option value="">— اختر مختارك —</option>${MUKH.map((x,j)=>`<option value="${j}"${j===i?" selected":""}>${esc(x[2])} — ${esc(x[1])} ${ar(x[0])}</option>`).join("")}</select></div>`}
+function wifeName(){const w=st.m.find(x=>x.rel==="زوجة"&&clean(x.name));return w?clean(w.name):""}
+function memHtml(m,i){const jv=m.job||"",jOther=jv&&!MJOBS.includes(jv)||m.job_o;
+ return `<div class="mem" data-i="${i}" id="mem_${i}"><div class="hd"><span>الفرد ${ar(i+1)}</span><button type="button" data-rm="${i}">✕ حذف</button></div><div class="memgrid">
  <div class="f"><label>الاسم الثلاثي</label><input data-m="name" value="${esc(m.name||"")}" autocomplete="off" placeholder="مع الابن والبنت يكفي الاسم الأول"></div>
  <div class="f"><label>صلة القربى</label><select data-m="rel"><option value="">—</option>${REL.map(r=>`<option${m.rel===r?" selected":""}>${r}</option>`).join("")}</select></div>
- <div class="f"><label>التولد (السنة)</label><input data-m="birth" value="${esc(m.birth||"")}" inputmode="numeric" maxlength="4"></div>
- <div class="f"><label>اسم الأم الثلاثي</label><input data-m="mother" value="${esc(m.mother||"")}" list="dlMom" autocomplete="off"></div>
- <div class="f"><label>المهنة</label><input data-m="job" value="${esc(m.job||"")}" list="dlJob" autocomplete="off"></div></div></div>`}
+ <div class="f"><label>التولد (السنة)</label><select data-m="birth"><option value="">—</option>${years(1920).map(y=>`<option${String(y)===String(m.birth||"")?" selected":""}>${y}</option>`).join("")}</select></div></div>
+ <div class="f"><label>اسم الأم الثلاثي</label><input data-m="mother" value="${esc(m.mother||"")}" autocomplete="off">
+  ${m.rel!=="زوجة"?`<div class="mbtns">${i>0?`<button type="button" data-mom="${i}" data-src="prev">〃 مثل السابق</button>`:""}<button type="button" data-mom="${i}" data-src="wife">👩 الزوجة</button></div>`:""}</div>
+ <div class="f"><label>المهنة</label><div class="box2"><div class="chips sm">${MJOBS.map(c=>`<button type="button" data-mjob="${i}" data-v="${esc(c)}" class="${jv===c?"on":""}">${esc(c)}</button>`).join("")}<button type="button" data-mjob="${i}" data-v="__o" class="${jOther?"on":""}">أخرى</button></div>
+  ${jOther?`<input class="other" data-m="job" value="${esc(MJOBS.includes(jv)?"":jv)}" placeholder="اكتب المهنة" autocomplete="off">`:""}</div></div></div>`}
+
+function idCardHtml(){const h=st.h;
+ return `<div class="card idc" id="idcard"><h2>البطاقة الوطنية لرب الأسرة</h2><div class="in">
+  ${card?`<div class="shot"><img src="${card.url}" alt=""><div class="row" style="flex-direction:column;align-items:stretch"><button type="button" class="btn sec" data-shot="cam">📷 تصوير من جديد</button><button type="button" class="btn sec" data-shot="gal">🖼 صورة أوضح من المعرض</button><button type="button" class="btn red" data-shot="del">🗑 حذف</button></div></div>`
+  :`<button type="button" class="btn wide" data-shot="cam" style="line-height:1.5">📷 ابدأ بتصوير الجهة الخلفية لبطاقتك<br><small style="font-weight:400;font-size:14px">تملأ الرقم الوطني · الرقم العائلي · التولد</small></button>
+   <button type="button" class="btn sec" data-shot="gal" style="width:100%;margin-top:8px">🖼 أو اختر صورتها من المعرض</button>`}
+  <div class="msg" id="m_card">${st.prevId&&!card?"صورة بطاقتك عند الدائرة من الإرسال السابق، ولا حاجة لتصويرها إلا إن أردت استبدالها.":""}</div>
+  <div style="margin-top:12px">
+  ${F("unified","رقم البطاقة الموحدة (الرقم الوطني)",{rq:1,num:1,ph:"12 رقماً",attrs:' maxlength="12"'})}
+  ${F("familyNo","الرقم العائلي",{sm:"اختياري — إن تركته فصورة البطاقة إلزامية",ph:"مكتوب في الجهة الخلفية للبطاقة",attrs:' dir="ltr" autocapitalize="characters" spellcheck="false" autocorrect="off" style="text-align:right"'})}
+  </div></div></div>`}
 
 function render(){
  const mk=$("mkBan");if(st.h.mukhtar){mk.hidden=false;mk.textContent="المختار: "+st.h.mukhtar+" — "+(st.h.curH||"")+" "+ar(st.h.curM||"")}else mk.hidden=true;
- const w=st.who||{};
  const sent=LS.get(RKEY)||[],last=sent[sent.length-1];
- $("app").innerHTML=`${last?`<div class="prevsent">✅ أرسلت من هذا الهاتف استمارة «${esc(last.name)}» — رقم الوصل <b dir="ltr">${esc(last.id)}</b>. <a href="#" id="showRc">عرض الوصل</a><br>إن كانت هذه أسرة أخرى فاملأ الاستمارة أدناه.</div>`:""}
+ $("app").innerHTML=`${st.prevId?`<div class="prevsent">✏️ هذه آخر استمارة أرسلتها من هذا الهاتف (رقم الوصل <b dir="ltr">${esc(st.prevId)}</b>). <b>عدّل ما تغيّر ثم أرسل.</b>
+   <div class="row"><button type="button" class="btn sec" id="newBlank">📋 استمارة فارغة لأسرة أخرى</button>${last?`<button type="button" class="btn sec" id="showRc">🧾 عرض الوصل</button>`:""}</div></div>`
+  :last?`<div class="prevsent">✅ أرسلت من هذا الهاتف استمارة «${esc(last.name)}» — رقم الوصل <b dir="ltr">${esc(last.id)}</b>. <a href="#" id="showRc">عرض الوصل</a></div>`:""}
  <div class="card"><div class="intro">جهّز <b>البطاقة الوطنية</b> لرب الأسرة، واملأ الاستمارة كما في الورقة. الحقول المعلَّمة <span style="color:var(--red)">*</span> إلزامية.
   <div class="safe">🔒 هذه استمارة الجرد السكاني الرسمية. <b>لا نطلب أي رمز أو كلمة سر أو رقم حساب.</b></div></div></div>
+
+ ${idCardHtml()}
 
  <div class="card"><h2>١. رب الأسرة</h2><div class="in">
   ${F("name","اسم رب الأسرة الرباعي واللقب",{rq:1})}
   ${F("mother","اسم الأم الثلاثي",{rq:1})}
-  <div class="two">${F("birth","التولد (السنة)",{num:1,ph:"مثلاً 1980"})}${F("job","المهنة",{list:"dlJob"})}</div>
-  ${F("edu","التحصيل الدراسي",{chips:EDU})}
-  ${F("estate","نوع العقار",{chips:ESTATE})}
+  ${YS("birth","التولد (السنة)",1920)}
+  ${CH("job","المهنة",JOBS,{other:1})}
+  ${CH("edu","التحصيل الدراسي",EDU)}
+  ${CH("estate","نوع العقار",ESTATE)}
+  ${F("phone","رقم الهاتف",{rq:1,num:1,ph:"07xxxxxxxxx",attrs:' maxlength="11"'})}
  </div></div>
 
  <div class="card"><h2>٢. العنوان الحالي</h2><div class="in">
   ${mukhSel()}
-  <div class="two">${F("curZ","الزقاق",{rq:1,num:1})}${F("curD","الدار",{rq:1,num:1})}</div>
+  <div class="two">${F("curZ","الزقاق",{num:1,btn:'<button type="button" data-slash="curZ">/</button>',small:1})}${F("curD","الدار",{num:1,btn:'<button type="button" data-slash="curD">/</button>',small:1})}</div>
   ${F("gps","إحداثيات الموقع",{rq:1,ph:"اضغط الزر وأنت في البيت",btn:'<button type="button" id="gpsBtn">📍 موقعي</button>',msg:gpsMsg()})}
-  <div class="two">${F("occ","تاريخ إشغال السكن",{num:1,ph:"السنة"})}${F("houseCard","رقم بطاقة السكن",{num:1})}</div>
+  ${YS("occ","تاريخ إشغال السكن",1950)}
+  ${F("houseCard","رقم بطاقة السكن",{num:1,attrs:' maxlength="10"',btn:'<button type="button" id="hcBtn">📷 صوّر</button>',sm:"صوّر الجهة الخلفية لبطاقة السكن أو اكتب الرقم"})}
  </div></div>
 
  <div class="card"><h2>٣. العنوان السابق <small style="font-weight:400">(إن وُجد)</small></h2><div class="in">
-  <div class="two">${F("prevH","الحي")}${F("prevM","المحلة",{num:1})}</div><div class="two">${F("prevZ","الزقاق",{num:1})}${F("prevD","الدار",{num:1})}</div>
+  <div class="two">${F("prevH","الحي")}${F("prevM","المحلة",{num:1})}</div>
+  <div class="two">${F("prevZ","الزقاق",{num:1,btn:'<button type="button" data-slash="prevZ">/</button>',small:1})}${F("prevD","الدار",{num:1,btn:'<button type="button" data-slash="prevD">/</button>',small:1})}</div>
  </div></div>
 
- <div class="card"><h2>٤. البطاقة الوطنية والهاتف</h2><div class="in">
-  <div class="f"><label>صورة الجهة الخلفية للبطاقة <small>تقرأ الرقم الوطني تلقائياً</small></label>
-   <div class="row" style="border:1px solid #c9c9c9;border-radius:0 0 9px 9px;padding:10px"><button type="button" class="btn" id="camBtn">📷 صوّر الجهة الخلفية للبطاقة</button><button type="button" class="btn sec" id="galBtn">🖼 اختر من المعرض</button></div>
-   <div class="msg" id="m_card">${card?"✓ صورة البطاقة جاهزة للإرسال.":"صوّر الجهة الخلفية (التي فيها الأسطر الثلاثة في الأسفل) قريباً ومستقيماً في ضوء جيد."}</div>${card?`<img class="thumb" src="${card.url}" alt="">`:""}</div>
-  ${F("unified","رقم البطاقة الموحدة (الرقم الوطني)",{rq:1,num:1,ph:"12 رقماً"})}
-  ${F("familyNo","الرقم العائلي",{sm:"اختياري — إن تركته فصورة الجهة الخلفية للبطاقة إلزامية",ph:"مثل 1012L00M8370008911"})}
-  ${F("phone","رقم الهاتف",{rq:1,num:1,ph:"07xxxxxxxxx"})}
- </div></div>
-
- <div class="card"><h2>٥. أفراد الأسرة <small style="font-weight:400" id="cnt"></small></h2><div class="in">
+ <div class="card"><h2>٤. أفراد الأسرة <small style="font-weight:400" id="cnt"></small></h2><div class="in">
   <div id="memBox">${st.m.map(memHtml).join("")}</div>
   <button type="button" class="btn sec" id="addMem" style="width:100%">＋ إضافة فرد</button>
   <div class="msg">لا تكتب رب الأسرة هنا. عدد أفراد الأسرة يُحسب تلقائياً.</div>
  </div></div>
 
- <div class="card"><div class="in"><label class="chk"><input type="checkbox" id="agree"${st.agree?" checked":""}><span>أتعهد بصحة المعلومات.</span></label></div></div>
- <datalist id="dlJob">${JOBS.map(j=>`<option value="${j}">`).join("")}</datalist><datalist id="dlMom"></datalist>
- <div class="bar"><button class="btn sec big" id="prevBtn">👁 معاينة</button><button class="btn big" id="sendBtn">📤 إرسال</button></div>`;
- refresh()}
-function Fw(k,label,rq,num){const v=(st.who||{})[k]||"";return `<div class="f"><label>${label}${rq?' <span class="rq">*</span>':""}</label><input data-w="${k}" value="${esc(v)}"${num?' inputmode="numeric"':""} autocomplete="off"></div>`}
-function gpsMsg(){const h=st.h;if(h.gps)return `<span class="ok" style="color:#1b7a3a">✓ أُخذ الموقع من البيت${h.gpsAcc?" (الدقة "+ar(h.gpsAcc)+" م)":""}.</span>`;
+ <div class="card" id="agreeBox"><div class="in"><label class="chk"><input type="checkbox" id="agree"${st.agree?" checked":""}><span>أتعهد بصحة المعلومات. <span style="color:var(--red)">*</span></span></label></div></div>
+ <div class="bar"><button class="btn sec big" id="prevBtn">👁 معاينة</button><button class="btn big" id="sendBtn">📤 ${st.prevId?"إرسال التحديث":"إرسال"}</button></div>`;
+ refresh();uniCheck(true);famCheck()}
+function gpsMsg(){const h=st.h;if(h.gps&&h.gpsState==="من البيت")return `<span style="color:#1b7a3a">✓ أُخذ الموقع من البيت${h.gpsAcc?" (الدقة "+ar(h.gpsAcc)+" م)":""}.</span>`;
+ if(h.gps)return "";
  if(h.gpsState==="يحتاج تثبيتاً")return `<span style="color:var(--amb)">لم يؤخذ الموقع لأنك لست في البيت. سيُثبَّت لاحقاً عن طريق الدائرة أو المختار.</span>`;return "اضغط «📍 موقعي» وأنت داخل بيت الأسرة."}
-function refresh(){const n=st.m.length;$("cnt").textContent=`(العدد مع رب الأسرة: ${ar(n+1)})`;
- const moms=[...new Set([st.h.mother,...st.m.filter(x=>x.rel==="زوجة").map(x=>x.name),...st.m.map(x=>x.mother)].filter(Boolean))];
- $("dlMom").innerHTML=moms.map(x=>`<option value="${esc(x)}">`).join("")}
+function liveMembers(){return st.m.filter(m=>clean(m.name)||m.rel||m.birth||clean(m.mother)||m.job)}
+function refresh(){const c=$("cnt");if(c)c.textContent=`(العدد مع رب الأسرة: ${ar(liveMembers().length+1)})`}
 
 /* ---------- إكمال اسم الفرد من اسم رب الأسرة ---------- */
 function nameParts(s){const w=clean(s).split(" ").filter(Boolean),o=[];for(let i=0;i<w.length;i++){if(/^(عبد|ابو|أبو)$/.test(w[i])&&i+1<w.length){o.push(w[i]+" "+w[i+1]);i++}else o.push(w[i])}return o}
@@ -356,37 +538,97 @@ function completeName(m){const H=nameParts(st.h.name),n=clean(m.name),w=n?namePa
  if(m.rel==="والد"&&H.length>=4&&(!w.length||(w.length===1&&fold(w[0])===fold(H[1]))))return H.slice(1,4).join(" ");
  if(m.rel==="والدة"&&!n&&st.h.mother)return st.h.mother;
  return n}
+function autoJob(m){if(m.job)return;const y=+m.birth;if(!y)return;const age=NOW-y;if(age<6)m.job="طفل/ة";else if(age<18)m.job="طالب/ة"}
 
 /* ---------- الرقم الوطني والرقم العائلي ---------- */
-function uniCheck(){const v=digits(st.h.unified),m=$("m_unified"),i=$("h_unified");if(!m)return true;
- if(!v){m.className="msg";m.textContent="";i.classList.remove("bad");return false}
- const y=+v.slice(0,4),ok=v.length===12&&y>=1900&&y<=new Date().getFullYear();
- i.classList.toggle("bad",!ok);m.className="msg "+(ok?"ok":"bad");
- m.textContent=ok?(st.h.mrz?"✓ قُرئ من البطاقة — تأكد أنه يطابقها.":"✓"):(v.length!==12?"الرقم ١٢ رقماً بالضبط (المكتوب "+ar(v.length)+").":"أول أربعة أرقام هي سنة الميلاد.");
+function uniCheck(quiet){const v=digits(st.h.unified),m=$("m_unified"),i=$("h_unified");if(!m)return true;
+ if(!v){if(!quiet||!st.h.uniFail){m.className="msg";m.textContent=""}i.classList.remove("bad");return false}
+ const y=+v.slice(0,4),ok=v.length===12&&y>=1900&&y<=NOW;
+ i.classList.toggle("bad",!ok&&!quiet);m.className="msg "+(ok?"ok":quiet?"":"bad");
+ m.textContent=ok?(st.h.mrz?"✓ قُرئ من البطاقة — تأكد أنه يطابقها.":"✓"):quiet?"":(v.length!==12?"الرقم ١٢ رقماً بالضبط (المكتوب "+ar(v.length)+").":"أول أربعة أرقام هي سنة الميلاد.");
  if(ok&&!st.h.birth){st.h.birth=String(y);const b=$("h_birth");if(b)b.value=st.h.birth}
  return ok}
 const FAM_RE=/^(\d{4})L(\d{2})M(\d{3,5})(\d{7})$/;
-function famParse(v){const s=en(v).toUpperCase().replace(/[\s\-_/.]/g,"").replace(/ل/g,"L").replace(/م/g,"M");const m=FAM_RE.exec(s);return{s,m}}
-function famCheck(){const v=st.h.familyNo||"",m=$("m_familyNo"),i=$("h_familyNo");if(!m)return true;
- if(!v){i.classList.remove("bad");m.className="msg";m.textContent="اختياري — إن تركته فصورة الجهة الخلفية للبطاقة إلزامية";return true}
- const p=famParse(v);if(p.s!==v){st.h.familyNo=p.s;i.value=p.s}
- i.classList.toggle("bad",!p.m);m.className="msg "+(p.m?"ok":"warn");
- m.textContent=p.m?"✓ دائرة الإصدار "+p.m[1]+" · السجل "+p.m[3]+" · العائلي "+p.m[4]:"تأكد من الرقم: شكله المعتاد ٤ أرقام ثم L ثم رقمان ثم M ثم الأرقام، مثل 1012L00M8370008911";return !!p.m}
+function famNorm(v){return en(v).toUpperCase().replace(/[\s\-_/.]/g,"").replace(/ل/g,"L").replace(/م/g,"M").replace(/[^0-9A-Z]/g,"")}
+function famCheck(){const v=st.h.familyNo||"",m=$("m_familyNo");if(!m)return;
+ if(!v){if(!st.h.famFail){m.className="msg";m.textContent=""}return}
+ const p=FAM_RE.exec(v);m.className="msg ok";m.textContent=p?"✓ دائرة الإصدار "+p[1]+" · السجل "+p[3]+" · العائلي "+p[4]+(st.h.famOcr?" — قُرئ من البطاقة، تأكد أنه يطابقها.":""):(st.h.famOcr?"✓ قُرئ من البطاقة، تأكد أنه يطابقها.":"")}
+function failMsg(k){const m=$("m_"+k);if(m){m.className="msg bad";m.textContent="⚠ فشلت القراءة الآلية، اكتب الرقم يدوياً."}}
+function focusField(k){const el=$("h_"+k);if(el){el.scrollIntoView({block:"center"});setTimeout(()=>{el.focus();try{el.click()}catch(e){}},60)}}
 
-/* ---------- صورة البطاقة وقارئ MRZ ---------- */
+/* ---------- صورة البطاقة الوطنية ---------- */
 function compress(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{const mx=1800,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(u);res({b64:d.slice(d.indexOf(",")+1),url:d})};
  im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
-async function onPhoto(e){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
- const m=$("m_card");m.className="msg";m.textContent="⏳ جارٍ قراءة البطاقة… انتظر قليلاً.";
+async function processCard(f){
+ const m=$("m_card");if(m){m.className="msg";m.textContent="⏳ جارٍ قراءة البطاقة… انتظر قليلاً."}
  await new Promise(r=>setTimeout(r,40));
- const [c,r]=await Promise.all([compress(f),MRZ.readFile(f)]);
- if(!c){m.className="msg bad";m.textContent="تعذّر فتح الصورة. جرّب مرة أخرى.";return}
+ const [c,r,fm]=await Promise.all([compress(f),MRZ.readFile(f),FAM.readFile(f)]);
+ if(!c){if(m){m.className="msg bad";m.textContent="تعذّر فتح الصورة. جرّب مرة أخرى."}return}
  card=c;
- if(r){st.h.unified=r.nat;st.h.mrz=1;if(!st.h.birth)st.h.birth=String(r.birthYear);save();render();
-  const mm=$("m_card");mm.className="msg ok";mm.innerHTML="✓ قُرئ الرقم الوطني <b dir=\"ltr\">"+r.nat+"</b> وسنة التولد "+ar(r.birthYear)+". تأكد أنه يطابق البطاقة.";uniCheck()}
- else{render();const mm=$("m_card");mm.className="msg warn";mm.textContent="حُفظت صورة البطاقة، لكن الأسطر لم تُقرأ بوضوح. صوّرها مرة أخرى قريبةً ومستقيمةً بلا لمعان، أو اكتب الرقم بيدك."}}
+ /* الصورة الجديدة تحل محل القديمة، والأرقام تُقرأ من جديد */
+ /* ما قُرئ من صورة سابقة يُمسح إن فشلت قراءة الجديدة، وما كتبه المواطن بيده يبقى */
+ if(r){st.h.unified=r.nat;st.h.mrz=1;st.h.uniFail=0;st.h.birth=String(r.birthYear)}else{if(st.h.mrz)st.h.unified="";st.h.mrz=0;st.h.uniFail=1}
+ if(fm){st.h.familyNo=fm.fam;st.h.famOcr=1;st.h.famFail=0}else{if(st.h.famOcr)st.h.familyNo="";st.h.famOcr=0;st.h.famFail=1}
+ save();render();
+ const mm=$("m_card");
+ if(r){mm.className="msg ok";mm.innerHTML="✓ قُرئت البطاقة. تأكد أن الأرقام تطابقها.";uniCheck()}
+ else{mm.className="msg warn";mm.textContent="حُفظت صورة البطاقة.";failMsg("unified")}
+ if(!fm)failMsg("familyNo");else famCheck();
+ if(!r)focusField("unified");else if(!fm)focusField("familyNo")}
+
+/* ---------- بطاقة السكن: قراءة الرقم فقط، والصورة لا تُرسل ---------- */
+async function processHouse(f){const m=$("m_houseCard");m.className="msg";m.textContent="⏳ جارٍ قراءة بطاقة السكن…";
+ await new Promise(r=>setTimeout(r,40));const r=await HC.readFile(f);
+ if(r){st.h.houseCard=r.num;st.h.hcOcr=1;save();$("h_houseCard").value=r.num;m.className="msg ok";m.textContent="✓ قُرئ الرقم "+r.num+" — تأكد أنه يطابق البطاقة."}
+ else{st.h.hcOcr=0;save();failMsg("houseCard");focusField("houseCard")}}
+
+/* ---------- الكاميرا والقص بإطار بمقاس البطاقة ---------- */
+const MODES={id:{r:1.586,hint:"ضع الجهة الخلفية للبطاقة الوطنية داخل الإطار<br><small>والأسطر الثلاثة داخل المستطيل الأصفر</small>",g:"left:5%;right:5%;bottom:5%;height:33%",fn:f=>processCard(f)},
+ hc:{r:1.46,hint:"ضع الجهة الخلفية لبطاقة السكن داخل الإطار<br><small>والرقم المطبوع داخل المستطيل الأصفر</small>",g:"left:3%;width:45%;top:15%;height:22%",fn:f=>processHouse(f)}};
+let mode="id",stream=null,box=null;
+function frameBox(){const W=innerWidth,H=innerHeight,r=MODES[mode].r,fw=Math.min(W*0.92,(H-250)*r),fh=fw/r,l=(W-fw)/2,t=Math.max(80,(H-120-fh)/2);return{l,t,w:fw,h:fh}}
+function placeFrame(fid,gid,hid){box=frameBox();$(fid).style.cssText=`left:${box.l}px;top:${box.t}px;width:${box.w}px;height:${box.h}px`;$(gid).style.cssText=MODES[mode].g;$(hid).innerHTML=MODES[mode].hint;$(hid).style.top=Math.max(8,box.t-64)+"px"}
+function camStop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("camV").srcObject=null}
+function camClose(fromPop){camStop();$("cam").className="";$("camErr").classList.remove("on");if(!fromPop&&history.state&&history.state.ov)history.back()}
+function openCam(md){mode=md;$("cam").className="on";placeFrame("camF","camG","camHint");history.pushState({ov:1},"");
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("camErr").classList.add("on");return}
+ navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}})
+  .then(s=>{if(!$("cam").classList.contains("on")){s.getTracks().forEach(t=>t.stop());return}stream=s;$("camV").srcObject=s;return $("camV").play()})
+  .catch(()=>{camStop();$("camErr").classList.add("on")})}
+addEventListener("resize",()=>{if($("cam").classList.contains("on"))placeFrame("camF","camG","camHint");if($("crop").classList.contains("on")){placeFrame("cropF","cropG","cropHint");cropFit()}});
+addEventListener("popstate",()=>{if($("cam").classList.contains("on"))camClose(true);if($("crop").classList.contains("on"))cropClose(true)});
+$("camX").onclick=()=>camClose();$("camErrX").onclick=()=>camClose();
+$("camFb").onclick=()=>{camClose();$("camIn").click()};
+$("camGal").onclick=()=>{camClose();setTimeout(()=>$("galIn").click(),120)};
+$("camShot").onclick=()=>{const v=$("camV"),vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
+ const W=v.clientWidth,H=v.clientHeight,s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2,pad=0.05;
+ let sx=(box.l-box.w*pad-ox)/s,sy=(box.t-box.h*pad-oy)/s,sw=box.w*(1+2*pad)/s,sh=box.h*(1+2*pad)/s;
+ sx=Math.max(0,sx);sy=Math.max(0,sy);sw=Math.min(vw-sx,sw);sh=Math.min(vh-sy,sh);
+ const c=document.createElement("canvas");c.width=Math.round(sw);c.height=Math.round(sh);c.getContext("2d").drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
+ const md=mode;camClose();c.toBlob(b=>{if(b)MODES[md].fn(new File([b],"card.jpg",{type:"image/jpeg"}))},"image/jpeg",0.92)};
+/* القص: يحرّك المواطن الصورة بإصبع ويكبّرها بإصبعين حتى تدخل البطاقة في الإطار */
+let cimg=null,cs={s:1,x:0,y:0,rot:0},ptr=new Map(),pinch=null;
+function cropOpen(file,md){mode=md;const u=URL.createObjectURL(file),im=$("cropI");im.onload=()=>{cimg=im;$("crop").className="on";placeFrame("cropF","cropG","cropHint");cs.rot=0;cropFit();history.pushState({ov:1},"")};im.src=u}
+function cropClose(fromPop){$("crop").className="";if(cimg&&cimg.src.startsWith("blob:"))URL.revokeObjectURL(cimg.src);if(!fromPop&&history.state&&history.state.ov)history.back()}
+function dims(){const w=cimg.naturalWidth,h=cimg.naturalHeight;return cs.rot%2?{w:h,h:w}:{w,h}}
+function cropFit(){if(!cimg)return;const d=dims();cs.s=Math.max(box.w/d.w,box.h/d.h)*1.02;cs.x=box.l+box.w/2;cs.y=box.t+box.h/2;cropDraw()}
+function cropDraw(){const w=cimg.naturalWidth,h=cimg.naturalHeight;$("cropI").style.transform=`translate(${cs.x}px,${cs.y}px) rotate(${cs.rot*90}deg) scale(${cs.s}) translate(${-w/2}px,${-h/2}px)`}
+const cropEl=$("crop");
+cropEl.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;cropEl.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===2){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:cs.s}}});
+cropEl.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptr.size===1){cs.x+=dx;cs.y+=dy}else if(ptr.size===2&&pinch){const[a,b]=[...ptr.values()];cs.s=Math.max(0.05,pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);cs.x+=dx/2;cs.y+=dy/2}cropDraw()});
+const pend=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null};cropEl.addEventListener("pointerup",pend);cropEl.addEventListener("pointercancel",pend);
+cropEl.addEventListener("wheel",e=>{e.preventDefault();cs.s*=e.deltaY<0?1.08:1/1.08;cropDraw()},{passive:false});
+$("cropX").onclick=()=>cropClose();
+$("cropRot").onclick=()=>{cs.rot=(cs.rot+1)%4;cropFit()};
+$("cropOk").onclick=()=>{const pad=0.04,k=Math.min(4,1/cs.s),W=Math.round(box.w*(1+2*pad)*k),H=Math.round(box.h*(1+2*pad)*k);
+ const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);
+ x.scale(k,k);x.translate(-(box.l-box.w*pad),-(box.t-box.h*pad));x.translate(cs.x,cs.y);x.rotate(cs.rot*Math.PI/2);x.scale(cs.s,cs.s);x.drawImage(cimg,-cimg.naturalWidth/2,-cimg.naturalHeight/2);
+ const md=mode;cropClose();c.toBlob(b=>{if(b)MODES[md].fn(new File([b],"card.jpg",{type:"image/jpeg"}))},"image/jpeg",0.92)};
+$("galIn").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)cropOpen(f,mode)};
+$("camIn").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)MODES[mode].fn(f)};
 
 /* ---------- الموقع ---------- */
 async function gps(){const a=await modal("<b>هل أنت الآن داخل بيت الأسرة؟</b>\nالإحداثي يجب أن يؤخذ من البيت نفسه.",["نعم، أنا في البيت","لا، لست في البيت"]);
@@ -394,49 +636,75 @@ async function gps(){const a=await modal("<b>هل أنت الآن داخل بي�
  const b=$("gpsBtn"),m=$("m_gps");b.disabled=true;b.textContent="⏳ …";m.className="msg";m.textContent="جارٍ تحديد الموقع… قد يستغرق حتى ١٥ ثانية. ابقَ قرب باب البيت أو في مكان مكشوف.";
  MKG.locate(r=>{b.disabled=false;b.textContent="📍 موقعي";
   if(r.err){m.className="msg bad";m.textContent=r.err;return}
-  st.h.gps=r.mgrs;st.h.gpsAcc=String(r.acc);st.h.gpsState="من البيت";save();$("h_gps").value=r.mgrs;
+  st.h.gps=r.mgrs;st.h.gpsAcc=String(r.acc);st.h.gpsState="من البيت";save();$("h_gps").value=r.mgrs;clearMiss("gps");
   m.className="msg "+(r.acc>50?"warn":"ok");m.textContent=r.acc>50?"أُخذ الموقع لكن دقته ضعيفة ("+ar(r.acc)+" م). اخرج قرب الباب وأعد المحاولة إن أمكن.":"✓ أُخذ الموقع من البيت (الدقة "+ar(r.acc)+" م)."})}
 
 /* ---------- التفاعل ---------- */
+const LIM={unified:12,phone:11,houseCard:10};
+function clearMiss(k){const f=$("f_"+k);if(f)f.classList.remove("miss")}
 document.addEventListener("input",e=>{const t=e.target;
- if(t.dataset.h){st.h[t.dataset.h]=t.value;if(t.dataset.h==="unified")st.h.mrz=0;if(t.dataset.h==="gps"){st.h.gpsState=t.value?"مكتوب يدوياً":""}if(t.dataset.h==="name"||t.dataset.h==="mother")refresh();save()}
- else if(t.dataset.w){st.who[t.dataset.w]=t.value;save()}
- else if(t.dataset.m){const i=+t.closest(".mem").dataset.i;st.m[i][t.dataset.m]=t.value;save()}});
+ if(t.dataset.h){const k=t.dataset.h;
+  if(LIM[k]){const v=digits(t.value).slice(0,LIM[k]);if(v!==t.value)t.value=v}
+  st.h[k]=t.value;clearMiss(k);
+  if(k==="unified"){st.h.mrz=0;st.h.uniFail=0}if(k==="familyNo"){st.h.famOcr=0;st.h.famFail=0}if(k==="houseCard")st.h.hcOcr=0;
+  if(k==="gps")st.h.gpsState=t.value?"مكتوب يدوياً":"";save()}
+ else if(t.dataset.ho){st.h[t.dataset.ho]=t.value;save()}
+ else if(t.dataset.m){const row=t.closest(".mem"),i=+row.dataset.i;st.m[i][t.dataset.m]=t.value;row.classList.remove("miss2");save();refresh()}});
 document.addEventListener("change",e=>{const t=e.target;
  if(t.id==="mkSel"){const x=MUKH[+t.value];if(t.value===""){st.h.mukhtar=st.h.curH=st.h.curM=""}else{st.h.mukhtar=x[2];st.h.curH=x[1];st.h.curM=x[0]}save();render();return}
- if(t.id==="agree"){st.agree=t.checked;save();return}
+ if(t.id==="agree"){st.agree=t.checked;$("agreeBox").classList.remove("miss2");save();return}
  if(t.dataset.h){const k=t.dataset.h;
-  if(["birth","curZ","curD","occ","houseCard","prevM","prevZ","prevD","phone"].includes(k)){const v=k==="phone"?digits(t.value):clean(t.value);st.h[k]=v;t.value=v}
-  else st.h[k]=clean(t.value),t.value=st.h[k];
-  if(k==="unified"){st.h.unified=digits(st.h.unified);t.value=st.h.unified;uniCheck()}
+  if(t.tagName==="SELECT"){st.h[k]=t.value;clearMiss(k);save();return}
+  if(["curZ","curD","prevM","prevZ","prevD"].includes(k))st.h[k]=clean(t.value);
+  else if(k==="phone"||k==="unified"||k==="houseCard")st.h[k]=digits(t.value);
+  else if(k==="familyNo")st.h[k]=famNorm(t.value);
+  else st.h[k]=clean(t.value);
+  t.value=st.h[k];
+  if(k==="unified")uniCheck();
   if(k==="familyNo")famCheck();
   if(k==="gps"&&st.h.gps){const g=MKG.parse(st.h.gps);if(g){st.h.gps=g;t.value=g}}
   if(k==="phone"){const m=$("m_phone");const ok=/^07\d{9}$/.test(st.h.phone);m.className="msg "+(ok||!st.h.phone?"":"bad");m.textContent=ok||!st.h.phone?"":"رقم الهاتف يبدأ بـ 07 ثم ٩ أرقام."}
   save();return}
- if(t.dataset.m){const row=t.closest(".mem"),i=+row.dataset.i,m=st.m[i];m[t.dataset.m]=t.dataset.m==="birth"?digits(t.value).slice(0,4):clean(t.value);
+ if(t.dataset.m){const row=t.closest(".mem"),i=+row.dataset.i,m=st.m[i];m[t.dataset.m]=t.dataset.m==="birth"?t.value:clean(t.value);
   if(t.dataset.m==="name"||t.dataset.m==="rel"){const nn=completeName(m);if(nn!==m.name){m.name=nn;row.querySelector('[data-m="name"]').value=nn}}
-  if(t.dataset.m==="rel"&&!m.job){const y=+m.birth,age=y?new Date().getFullYear()-y:null;if(age!=null&&age<6)m.job=m.rel==="بنت"||m.rel==="حفيدة"?"طفلة":"طفل";else if(age!=null&&age<18)m.job=m.rel==="بنت"||m.rel==="حفيدة"?"طالبة":"طالب";if(m.job)row.querySelector('[data-m="job"]').value=m.job}
+  if(t.dataset.m==="birth"||t.dataset.m==="rel"){const before=m.job;autoJob(m);if(m.job!==before){save();renderMembers();return}}
+  if(t.dataset.m==="rel"){save();renderMembers();return}
   save();refresh()}});
+function renderMembers(){$("memBox").innerHTML=st.m.map(memHtml).join("");refresh()}
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.who){st.who={by:b.dataset.who};save();render();return}
- if(b.dataset.chip){const k=b.dataset.chip;st.h[k]=st.h[k]===b.dataset.v?"":b.dataset.v;save();b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===st.h[k]));return}
- if(b.dataset.rm!=null){if((await modal("حذف الفرد "+ar(+b.dataset.rm+1)+"؟",["احذف","إلغاء"]))===0){st.m.splice(+b.dataset.rm,1);save();render()}return}
+ if(b.dataset.chip){const k=b.dataset.chip,v=b.dataset.v;
+  if(v==="__o"){st.h[k+"_o"]=1;if(JOBS.includes(st.h[k]))st.h[k]="";save();render();const o=document.querySelector(`[data-ho="${k}"]`);if(o)o.focus();return}
+  st.h[k]=st.h[k]===v?"":v;delete st.h[k+"_o"];clearMiss(k);save();
+  if(k==="job"){render();return}
+  b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===st.h[k]));return}
+ if(b.dataset.mjob!=null){const i=+b.dataset.mjob,m=st.m[i],v=b.dataset.v;if(v==="__o"){m.job_o=1;if(MJOBS.includes(m.job))m.job=""}else{m.job=m.job===v?"":v;delete m.job_o}save();renderMembers();
+  if(v==="__o"){const o=$("mem_"+i).querySelector('input[data-m="job"]');if(o)o.focus()}return}
+ if(b.dataset.mom!=null){const i=+b.dataset.mom,m=st.m[i],v=b.dataset.src==="prev"?clean(st.m[i-1].mother):wifeName();
+  if(!v){say(b.dataset.src==="prev"?"اسم الأم في الفرد السابق فارغ.":"أضف الزوجة أولاً (صلة القربى: زوجة) واكتب اسمها.");return}
+  m.mother=v;const el=$("mem_"+i).querySelector('[data-m="mother"]');el.value=v;save();return}
+ if(b.dataset.slash){const el=$("h_"+b.dataset.slash);if(el&&!el.value.endsWith("/")){el.value=el.value+"/";st.h[b.dataset.slash]=el.value;save()}if(el)el.focus();return}
+ if(b.dataset.shot){const a=b.dataset.shot;
+  if(a==="cam")openCam("id");else if(a==="gal"){mode="id";$("galIn").click()}
+  else if(a==="del"){if((await modal("حذف صورة البطاقة والأرقام المقروءة منها؟",["احذف","إلغاء"]))===0){card=null;if(st.h.mrz){st.h.unified="";st.h.mrz=0}if(st.h.famOcr){st.h.familyNo="";st.h.famOcr=0}st.h.uniFail=st.h.famFail=0;save();render()}}
+  return}
+ if(b.dataset.rm!=null){if((await modal("حذف الفرد "+ar(+b.dataset.rm+1)+"؟",["احذف","إلغاء"]))===0){st.m.splice(+b.dataset.rm,1);save();renderMembers()}return}
  switch(b.id){
-  case"addMem":{const p=st.m[st.m.length-1];st.m.push({name:"",rel:"",birth:"",mother:p&&p.rel!=="زوجة"?p.mother||"":"",job:""});save();render();
+  case"addMem":{st.m.push({name:"",rel:"",birth:"",mother:"",job:""});save();renderMembers();
    const rows=document.querySelectorAll(".mem");rows[rows.length-1].scrollIntoView({block:"center"});rows[rows.length-1].querySelector("input").focus();break}
   case"gpsBtn":gps();break;
-  case"camBtn":$("camIn").click();break;
-  case"galBtn":$("galIn").click();break;
+  case"hcBtn":openCam("hc");break;
   case"prevBtn":preview();break;
   case"sendBtn":send();break;
+  case"newBlank":clearTimeout(saveT);LS.set(DKEY,null);location.href=location.pathname+"?"+(K?"k="+K+"&":"")+"new=1";break;
+  case"showRc":{const s=LS.get(RKEY)||[];if(s.length)showReceipt(s[s.length-1],false);break}
  }});
-$("camIn").onchange=onPhoto;$("galIn").onchange=onPhoto;
+document.addEventListener("click",e=>{if(e.target.id==="showRc"&&e.target.tagName==="A"){e.preventDefault();const s=LS.get(RKEY)||[];if(s.length)showReceipt(s[s.length-1],false)}});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.tagName!=="INPUT")return;e.preventDefault();const all=[...document.querySelectorAll("#app input:not([type=checkbox]),#app select")];const i=all.indexOf(e.target);if(i>=0&&i<all.length-1)all[i+1].focus()});
 
 /* ---------- المعاينة بشكل الورقة الرسمية ---------- */
 function specHtml(rows,widths){const tot=widths.reduce((a,b)=>a+b,0);
  return `<table><colgroup>${widths.map(w=>`<col style="width:${(w/tot*100).toFixed(2)}%">`).join("")}</colgroup>${rows.map(r=>`<tr>${r.map(c=>`<td${c.s>1?` colspan="${c.s}"`:""}${c.l?' class="l"':""}>${esc(c.t)}</td>`).join("")}</tr>`).join("")}</table>`}
-function sheetHtml(){const h=st.h,v=k=>h[k]||"",L=(t,s)=>({t,l:1,s:s||1}),V=(t,s)=>({t:t||"",s:s||1});
+function sheetHtml(){const h=st.h,v=k=>h[k]||"",L=(t,s)=>({t,l:1,s:s||1}),V=(t,s)=>({t:t||"",s:s||1}),M=liveMembers();
  const head=[[L("اسم رب الأسرة الرباعي واللقب"),V(v("name"),7)],
   [L("اسم الأم الثلاثي"),V(v("mother"),2),L("التولد"),V(v("birth")),L("التحصيل الدراسي"),V(v("edu"),2)],
   [L("نوع العقار"),V(v("estate"),2),L("المهنة"),V(v("job"),4)],
@@ -447,68 +715,73 @@ function sheetHtml(){const h=st.h,v=k=>h[k]||"",L=(t,s)=>({t,l:1,s:s||1}),V=(t,s
   [L("تاريخ إشغال السكن"),V(v("occ"),7)],
   [L("رقم بطاقة السكن"),V(v("houseCard"),2),L("اسم مكتب المعلومات",2),V("",3)],
   [L("رقم البطاقة الموحدة"),V(v("unified"),2),L("الرقم العائلي",2),V(v("familyNo"),3)],
-  [L("رقم الهاتف"),V(v("phone"),7)],[L("عدد أفراد الأسرة"),V(String(st.m.length+1),7)]];
+  [L("رقم الهاتف"),V(v("phone"),7)],[L("عدد أفراد الأسرة"),V(String(M.length+1),7)]];
  const mem=[[L("ت"),L("الاسم الثلاثي"),L("صلة القربى"),L("التولد"),L("اسم الأم الثلاثي"),L("المهنة")]];
- for(let i=0;i<Math.max(6,st.m.length);i++){const m=st.m[i]||{};mem.push([L(String(i+1)),V(m.name),V(m.rel),V(m.birth),V(m.mother),V(m.job)])}
+ for(let i=0;i<Math.max(6,M.length);i++){const m=M[i]||{};mem.push([L(String(i+1)),V(m.name),V(m.rel),V(m.birth),V(m.mother),V(m.job)])}
  return `<div class="sheet"><h3>استمارة الجرد السكاني</h3>${specHtml(head,[1900,1300,1100,1000,1300,1000,1300,1606])}${specHtml(mem,[500,3000,1300,900,3000,1806])}</div>`}
 function preview(){modal('<div id="pvw" style="overflow:hidden">'+sheetHtml()+'</div>',["إغلاق"],"prev");
  const w=$("pvw"),sh=w.querySelector(".sheet"),sc=Math.min(1,(w.clientWidth||340)/760);sh.style.width="760px";sh.style.transformOrigin="top right";sh.style.transform="scale("+sc+")";w.style.height=Math.ceil(sh.offsetHeight*sc)+"px"}
 
 /* ---------- الفحص والإرسال ---------- */
-function problems(){const h=st.h,w=st.who||{},p=[];
-
- if(clean(h.name).split(" ").length<3)p.push(["اسم رب الأسرة (الرباعي واللقب)","name"]);
- if(clean(h.mother).split(" ").length<2)p.push(["اسم الأم الثلاثي","mother"]);
- if(!h.mukhtar)p.push(["المختار",null]);
- if(!h.curZ)p.push(["الزقاق","curZ"]);if(!h.curD)p.push(["الدار","curD"]);
- if(!h.gps&&h.gpsState!=="يحتاج تثبيتاً")p.push(["إحداثيات الموقع (اضغط 📍 موقعي)","gps"]);
- if(!uniCheck())p.push(["رقم البطاقة الموحدة (١٢ رقماً)","unified"]);
- if(!h.familyNo&&!card)p.push(["صورة الجهة الخلفية للبطاقة (لأن الرقم العائلي فارغ)",null]);
- if(!/^07\d{9}$/.test(h.phone||""))p.push(["رقم الهاتف (07 ثم ٩ أرقام)","phone"]);
- st.m.forEach((m,i)=>{if(!clean(m.name))p.push(["اسم الفرد "+ar(i+1),null]);if(!m.rel)p.push(["صلة الفرد "+ar(i+1),null])});
- if(!st.agree)p.push(["التعهد بصحة المعلومات (في آخر الاستمارة)",null]);
+function problems(){const h=st.h,p=[];
+ if(clean(h.name).split(" ").length<3)p.push({k:"name"});
+ if(clean(h.mother).split(" ").length<2)p.push({k:"mother"});
+ if(!/^07\d{9}$/.test(h.phone||""))p.push({k:"phone"});
+ if(!h.mukhtar)p.push({k:"mukhtar"});
+ if(!h.gps&&h.gpsState!=="يحتاج تثبيتاً")p.push({k:"gps"});
+ if(!uniCheck(true))p.push({k:"unified"});
+ if(!h.familyNo&&!card&&!st.prevId)p.push({box:"idcard"});
+ st.m.forEach((m,i)=>{const live=clean(m.name)||m.rel||m.birth||clean(m.mother)||m.job;if(live&&(!clean(m.name)||!m.rel))p.push({box:"mem_"+i})});
+ if(!st.agree)p.push({box:"agreeBox"});
  return p}
 async function send(){
- const p=problems();if(p.length){await say("أكمل هذه الخانات قبل الإرسال:\n• "+p.map(x=>x[0]).join("\n• "));const f=p.find(x=>x[1]);if(f&&f[1]!=="app"){const el=$("h_"+f[1]);if(el){el.scrollIntoView({block:"center"});el.focus()}}return}
- if(famCheck()===false&&(await modal("الرقم العائلي لا يطابق الشكل المعتاد. هل أنت متأكد منه؟",["نعم، أرسل","سأصححه"]))!==0)return;
+ document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));document.querySelectorAll(".miss2").forEach(x=>x.classList.remove("miss2"));
+ const p=problems();
+ if(p.length){p.forEach(x=>{const el=x.k?$("f_"+x.k):$(x.box);if(el)el.classList.add(x.k?"miss":"miss2")});
+  await say("أكمل الخانات المعلَّمة بالأحمر ("+ar(p.length)+")."+(p.some(x=>x.box==="idcard")?"\nصوّر الجهة الخلفية للبطاقة، أو اكتب الرقم العائلي.":""));
+  const f=p[0],el=f.k?$("f_"+f.k):$(f.box);if(el){el.scrollIntoView({block:"center"});const i=el.querySelector("input,select");if(i&&f.k)i.focus()}return}
  if(!SCRIPT_URL){await say("الاستلام لم يُفعَّل بعد في هذه الصفحة (نسخة تجريبية).");return}
- const fp=famParse(st.h.familyNo||"").m;
+ const fp=FAM_RE.exec(st.h.familyNo||"");
  const h=Object.assign({},st.h,fp?{famOffice:fp[1],famPage:fp[2],famRecord:fp[3],famSerial:fp[4]}:{});
- const payload={type:"census",v:1,data:{h,m:st.m,k:K||st.h.k||0,ua:navigator.userAgent.slice(0,120)},photos:card?[{name:"الجهة الخلفية للبطاقة.jpg",mime:"image/jpeg",b64:card.b64}]:[]};
+ ["uniFail","famFail","job_o"].forEach(k=>delete h[k]);
+ const M=liveMembers().map(m=>({name:clean(m.name),rel:m.rel||"",birth:m.birth||"",mother:clean(m.mother),job:clean(m.job)}));
+ const payload={type:"census",v:2,data:{h,m:M,k:K||st.h.k||0,prevId:st.prevId||"",ua:navigator.userAgent.slice(0,120)},photos:card?[{name:"الجهة الخلفية للبطاقة.jpg",mime:"image/jpeg",b64:card.b64}]:[]};
  const ov=document.createElement("div");ov.className="mask";ov.innerHTML='<div class="box" style="text-align:center">⏳ جارٍ الإرسال…<br>لا تغلق الصفحة.</div>';document.body.appendChild(ov);
  let r=null;try{const res=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});r=await res.json()}catch(err){r=null}
  ov.remove();
  if(!r||!r.ok){await say("لم يتم الإرسال. تأكد من الإنترنت ثم اضغط «📤 إرسال» مرة أخرى. ما كتبته محفوظ.");return}
  const d=new Date(),pad=n=>String(n).padStart(2,"0");
- const rc={id:r.id,name:st.h.name,mukhtar:st.h.mukhtar||"",area:(st.h.curH||"")+(st.h.curM?" "+st.h.curM:""),date:d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate()),time:(d.getHours()%12||12)+":"+pad(d.getMinutes())+(d.getHours()<12?" ص":" م")};
+ const rc={id:r.id,upd:r.upd||"",name:st.h.name,mukhtar:st.h.mukhtar||"",area:(st.h.curH||"")+(st.h.curM?" "+st.h.curM:""),date:d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate()),time:(d.getHours()%12||12)+":"+pad(d.getMinutes())+(d.getHours()<12?" ص":" م")};
  const all=LS.get(RKEY)||[];all.push(rc);LS.set(RKEY,all.slice(-20));
- LS.set(DKEY,null);card=null;showReceipt(rc,true)}
+ /* نحفظ آخر استمارة مرسلة ليعدّلها من نفس الهاتف لاحقاً */
+ const keep=JSON.parse(JSON.stringify({h:st.h,m:M}));["uniFail","famFail","mrz","famOcr","hcOcr"].forEach(k=>delete keep.h[k]);
+ LS.set(LKEY,{id:r.id,date:rc.date,data:keep});
+ clearTimeout(saveT);LS.set(DKEY,null);card=null;showReceipt(rc,true)}
 
 /* ---------- الوصل ---------- */
-const RKEY="cen2_receipts";
-function rcRows(rc){return[["رقم الوصل",rc.id],["رب الأسرة",rc.name],["المختار",rc.mukhtar+(rc.area?" — "+rc.area:"")],["التاريخ",rc.date+" — "+rc.time]]}
+function rcRows(rc){const a=[["رقم الوصل",rc.id]];if(rc.upd)a.push(["تحديث لـ",rc.upd]);return a.concat([["رب الأسرة",rc.name],["المختار",rc.mukhtar+(rc.area?" — "+rc.area:"")],["التاريخ",rc.date+" — "+rc.time]])}
+const isId=a=>a==="رقم الوصل"||a==="تحديث لـ";
 function showReceipt(rc,fresh){document.querySelector(".bar")&&document.querySelector(".bar").remove();
- $("app").innerHTML=`<div class="card"><div class="done"><div class="big">✅</div><b>${fresh?"وصلت استمارة الجرد السكاني":"وصل استمارة الجرد السكاني"}</b>
-  <div class="rc"><div class="t">وصل استمارة الجرد السكاني</div><table>${rcRows(rc).map(([a,b])=>`<tr><td>${a}</td><td><b${a==="رقم الوصل"?' dir="ltr"':""}>${esc(a==="رقم الوصل"?b:ar(b))}</b></td></tr>`).join("")}</table></div>
+ $("app").innerHTML=`<div class="card"><div class="done"><div class="big">✅</div><b>${fresh?(rc.upd?"وصل تحديث استمارة الجرد السكاني":"وصلت استمارة الجرد السكاني"):"وصل استمارة الجرد السكاني"}</b>
+  <div class="rc"><div class="t">وصل استمارة الجرد السكاني</div><table>${rcRows(rc).map(([a,b])=>`<tr><td>${a}</td><td><b${isId(a)?' dir="ltr"':""}>${esc(isId(a)?b:ar(b))}</b></td></tr>`).join("")}</table></div>
   <div style="font-size:15px;color:var(--mut)">احفظ الوصل، فهو إثبات أنك ملأت الاستمارة. أرِه للمختار عند السؤال.</div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="rcSave">📥 حفظ الوصل كصورة</button><button class="btn sec" id="rcShare">📤 إرسال الوصل</button></div>
-  <div style="margin-top:14px"><button class="btn sec" onclick="location.href=location.pathname+(K?'?k='+K:'')">📋 استمارة أسرة أخرى</button></div></div></div>`;
+  <div style="margin-top:14px"><button class="btn sec" onclick="location.href=location.pathname+'?'+(K?'k='+K+'&':'')+'new=1'">📋 استمارة أسرة أخرى</button></div></div></div>`;
  $("rcSave").onclick=()=>rcImage(rc).then(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="وصل_الجرد_"+rc.id+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)});
- $("rcShare").onclick=async()=>{const b=await rcImage(rc),f=new File([b],"وصل_الجرد_"+rc.id+".png",{type:"image/png"}),txt="وصل استمارة الجرد السكاني\n"+rcRows(rc).map(x=>x[0]+": "+(x[0]==="رقم الوصل"?x[1]:ar(x[1]))).join("\n");
+ $("rcShare").onclick=async()=>{const b=await rcImage(rc),f=new File([b],"وصل_الجرد_"+rc.id+".png",{type:"image/png"}),txt="وصل استمارة الجرد السكاني\n"+rcRows(rc).map(x=>x[0]+": "+(isId(x[0])?x[1]:ar(x[1]))).join("\n");
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
   location.href="https://wa.me/?text="+encodeURIComponent(txt)};
  window.scrollTo(0,0)}
-function rcImage(rc){return new Promise(res=>{const W=1080,H=1080,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+function rcImage(rc){return new Promise(res=>{const rows=rcRows(rc),W=1080,H=500+rows.length*150,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
  g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0f5c4d";g.fillRect(0,0,W,170);
  g.direction="rtl";g.textAlign="center";g.fillStyle="#fff";g.font="bold 60px Tahoma, Arial, sans-serif";g.fillText("وصل استمارة الجرد السكاني",W/2,108);
  g.font="120px sans-serif";g.fillText("✅",W/2,330);
  g.textAlign="right";let y=450;
- rcRows(rc).forEach(([a,b])=>{g.fillStyle="#5f6f69";g.font="40px Tahoma, Arial, sans-serif";g.fillText(a,W-70,y);g.fillStyle="#111";g.font="bold 46px Tahoma, Arial, sans-serif";
-  let t=a==="رقم الوصل"?b:ar(b);while(g.measureText(t).width>W-140&&t.length>4)t=t.slice(0,-2);g.fillText(t,W-70,y+62);g.strokeStyle="#dfe9e5";g.lineWidth=2;g.beginPath();g.moveTo(70,y+95);g.lineTo(W-70,y+95);g.stroke();y+=150});
- g.textAlign="center";g.fillStyle="#0f5c4d";g.font="34px Tahoma, Arial, sans-serif";g.fillText("احتفظ بهذا الوصل إثباتاً لملء الاستمارة",W/2,H-50);
+ rows.forEach(([a,b])=>{g.fillStyle="#5f6f69";g.font="40px Tahoma, Arial, sans-serif";g.fillText(a,W-70,y);g.fillStyle="#111";g.font="bold 46px Tahoma, Arial, sans-serif";
+  let t=isId(a)?b:ar(b);while(g.measureText(t).width>W-140&&t.length>4)t=t.slice(0,-2);g.fillText(t,W-70,y+62);g.strokeStyle="#dfe9e5";g.lineWidth=2;g.beginPath();g.moveTo(70,y+95);g.lineTo(W-70,y+95);g.stroke();y+=150});
+ g.textAlign="center";g.fillStyle="#0f5c4d";g.font="34px Tahoma, Arial, sans-serif";g.fillText("احتفظ بهذا الوصل إثباتاً لملء الاستمارة",W/2,H-40);
  c.toBlob(b=>res(b),"image/png")})}
 
 render();
-document.addEventListener("click",e=>{if(e.target.id==="showRc"){e.preventDefault();const s=LS.get(RKEY)||[];if(s.length)showReceipt(s[s.length-1],false)}});
 </script>
 </body></html>
