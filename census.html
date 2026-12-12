@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5c4d">
 <title>استمارة الجرد السكاني</title>
-<!-- استمارة الجرد السكاني (صفحة المواطن) v1.3 — 2026-12-05
+<!-- استمارة الجرد السكاني (صفحة المواطن) v1.4 — 2026-12-12 (التقاط متتابع واختيار الأوضح، دمج اللقطات في الضوء الضعيف، 🔦 عند الحاجة، إرشاد حي، رقم خاص لكل استمارة، انتظار ٩٠ ثانية، مسح الاستمارة)
      فكرة وإعداد: رائد عبد الزهرة العبودي · جميع الحقوق محفوظة -->
 <style>
 :root{--c:#0f5c4d;--c2:#13775f;--bg:#eef3f1;--line:#cfdcd7;--mut:#5f6f69;--red:#b3261e;--amb:#8a5200}
@@ -90,6 +90,10 @@ main{max-width:760px;margin:0 auto;padding:10px 10px 120px}
 .hint{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:700;text-shadow:0 1px 3px #000;padding:0 10px;pointer-events:none}
 .cbar{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;justify-content:space-around}
 .cbar button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:10px 14px;font-size:16px}
+#camTip{position:absolute;left:10px;right:10px;bottom:132px;text-align:center;font-size:17px;font-weight:700;color:#ffd35c;text-shadow:0 1px 3px #000;pointer-events:none;min-height:24px}
+#camTorch{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:12px;padding:10px 14px;font-size:17px}
+#camTorch.on{background:#ffd35c;color:#000}
+#camShot:disabled{opacity:.5}
 #camShot{width:76px;height:76px;border-radius:50%!important;background:#fff!important;border:5px solid rgba(255,255,255,.5)!important;padding:0!important}
 #cropOk{background:#13775f!important;border-color:#13775f!important;font-weight:700;padding:12px 22px!important}
 #camErr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#000}
@@ -102,7 +106,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:8px}
 <footer>فكرة وإعداد: رائد عبد الزهرة العبودي · جميع الحقوق محفوظة</footer>
 <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
 <input type="file" id="galIn" accept="image/*" hidden>
-<div id="cam"><video id="camV" playsinline muted autoplay></video><div class="frm" id="camF"><i id="camG"></i></div><div class="hint" id="camHint"></div>
+<div id="cam"><video id="camV" playsinline muted autoplay></video><div class="frm" id="camF"><i id="camG"></i></div><div class="hint" id="camHint"></div><div id="camTip"></div><button type="button" id="camTorch" hidden>🔦 إضاءة</button>
  <div class="cbar"><button type="button" id="camX">إلغاء</button><button type="button" id="camShot" aria-label="التقاط"></button><button type="button" id="camGal">🖼 المعرض</button></div>
  <div id="camErr"><div>تعذّر فتح الكاميرا داخل الصفحة.</div><div class="row" style="justify-content:center"><button type="button" class="btn sec" id="camErrX">إلغاء</button><button type="button" class="btn" id="camFb">📷 الكاميرا العادية</button></div></div></div>
 <div id="crop"><img id="cropI" alt=""><div class="frm" id="cropF"><i id="cropG"></i></div><div class="hint" id="cropHint"></div>
@@ -436,6 +440,8 @@ const LAST=LS.get(LKEY);
 /* من نفس الهاتف: تفتح آخر استمارة أُرسلت لتعديل ما تغيّر (إلا إن طُلبت استمارة فارغة) */
 if(!st&&LAST&&LAST.data&&!qs.get("new")){st=JSON.parse(JSON.stringify(LAST.data));st.prevId=LAST.id;st.agree=false;fromLast=true}
 if(!st)st={h:{},m:[]};if(!st.h)st.h={};if(!st.m)st.m=[];
+/* رقم خاص لهذه الاستمارة: إعادة الإرسال بعد انقطاع لا تُسجَّل مرتين */
+if(!st.sid)st.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let card=null;/* صورة الجهة الخلفية للبطاقة الوطنية: {b64,url} — لا تُحفظ في المسودة */
 if(K&&!st.h.mukhtar){const x=MUKH[K-1];st.h.mukhtar=x[2];st.h.curH=x[1];st.h.curM=x[0];st.h.k=K}
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>LS.set(DKEY,st),300)};
@@ -488,7 +494,8 @@ function render(){
    <div class="row"><button type="button" class="btn sec" id="newBlank">📋 استمارة فارغة لأسرة أخرى</button>${last?`<button type="button" class="btn sec" id="showRc">🧾 عرض الوصل</button>`:""}</div></div>`
   :last?`<div class="prevsent">✅ أرسلت من هذا الهاتف استمارة «${esc(last.name)}» — رقم الوصل <b dir="ltr">${esc(last.id)}</b>. <a href="#" id="showRc">عرض الوصل</a></div>`:""}
  <div class="card"><div class="intro">جهّز <b>البطاقة الوطنية</b> لرب الأسرة، واملأ الاستمارة كما في الورقة. الحقول المعلَّمة <span style="color:var(--red)">*</span> إلزامية.
-  <div class="safe">🔒 هذه استمارة الجرد السكاني الرسمية. <b>لا نطلب أي رمز أو كلمة سر أو رقم حساب.</b></div></div></div>
+  <div class="safe">🔒 هذه استمارة الجرد السكاني الرسمية. <b>لا نطلب أي رمز أو كلمة سر أو رقم حساب.</b></div>
+  <div class="row" style="margin-top:8px"><button type="button" class="btn sec" id="clearForm">🗑 مسح الاستمارة</button></div></div></div>
 
  ${idCardHtml()}
 
@@ -561,10 +568,20 @@ function compress(file){return new Promise(res=>{const u=URL.createObjectURL(fil
  im.onload=()=>{const mx=1800,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(u);res({b64:d.slice(d.indexOf(",")+1),url:d})};
  im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+/* يقرأ من عدة لقطات (الأوضح أولاً) ويختار الرقم الأكثر تكراراً؛ صورتان متطابقتان = مؤكد */
+function vote(list,key){const n={};list.forEach(x=>{const k=x[key];n[k]=(n[k]||0)+1});let best=null,c=0;for(const k in n)if(n[k]>c){c=n[k];best=k}return best==null?null:{v:list.find(x=>x[key]===best),n:c}}
 async function processCard(f){
- const m=$("m_card");if(m){m.className="msg";m.textContent="⏳ جارٍ قراءة البطاقة… انتظر قليلاً."}
+ const files=Array.isArray(f)?f:[f],m=$("m_card");if(m){m.className="msg";m.textContent="⏳ جارٍ قراءة البطاقة… انتظر قليلاً."}
  await new Promise(r=>setTimeout(r,40));
- const [c,r,fm]=await Promise.all([compress(f),MRZ.readFile(f),FAM.readFile(f)]);
+ const RS=[],FS=[];let src=files[0];
+ for(let i=0;i<files.length;i++){
+  if(files.length>1&&m)m.textContent="⏳ جارٍ قراءة البطاقة… ("+ar(i+1)+" من "+ar(files.length)+")";
+  const needR=!(vote(RS,"nat")&&vote(RS,"nat").n>=2),needF=!(vote(FS,"fam")&&vote(FS,"fam").n>=2);if(!needR&&!needF)break;
+  const [r1,f1]=await Promise.all([needR?MRZ.readFile(files[i]):null,needF?FAM.readFile(files[i]):null]);
+  if(r1){RS.push(r1);if(RS.length===1)src=files[i]}if(f1)FS.push(f1);
+  if(i>=2&&!RS.length&&!FS.length)break}
+ const vr=vote(RS,"nat"),vf=vote(FS,"fam"),r=vr?vr.v:null,fm=vf?vf.v:null;
+ const c=await compress(src);
  if(!c){if(m){m.className="msg bad";m.textContent="تعذّر فتح الصورة. جرّب مرة أخرى."}return}
  card=c;
  /* الصورة الجديدة تحل محل القديمة، والأرقام تُقرأ من جديد */
@@ -573,15 +590,17 @@ async function processCard(f){
  if(fm){st.h.familyNo=fm.fam;st.h.famOcr=1;st.h.famFail=0}else{if(st.h.famOcr)st.h.familyNo="";st.h.famOcr=0;st.h.famFail=1}
  save();render();
  const mm=$("m_card");
- if(r){mm.className="msg ok";mm.innerHTML="✓ قُرئت البطاقة. تأكد أن الأرقام تطابقها.";uniCheck()}
- else{mm.className="msg warn";mm.textContent="حُفظت صورة البطاقة.";failMsg("unified")}
+ if(r){mm.className="msg ok";mm.innerHTML="✓ قُرئت البطاقة"+(vr.n>=2?" (مؤكَّدة من صورتين)":"")+". تأكد أن الأرقام تطابقها.";uniCheck()}
+ else{mm.className="msg warn";mm.textContent="حُفظت صورة البطاقة."+(files.dark?" الصورة مظلمة: صوّر في ضوء أقوى أو اضغط 🔦 داخل الكاميرا.":"");failMsg("unified")}
  if(!fm)failMsg("familyNo");else famCheck();
  if(!r)focusField("unified");else if(!fm)focusField("familyNo")}
 
 /* ---------- بطاقة السكن: قراءة الرقم فقط، والصورة لا تُرسل ---------- */
-async function processHouse(f){const m=$("m_houseCard");m.className="msg";m.textContent="⏳ جارٍ قراءة بطاقة السكن…";
- await new Promise(r=>setTimeout(r,40));const r=await HC.readFile(f);
- if(r){st.h.houseCard=r.num;st.h.hcOcr=1;save();$("h_houseCard").value=r.num;m.className="msg ok";m.textContent="✓ قُرئ الرقم "+r.num+" — تأكد أنه يطابق البطاقة."}
+async function processHouse(f){const files=Array.isArray(f)?f:[f],m=$("m_houseCard");m.className="msg";m.textContent="⏳ جارٍ قراءة بطاقة السكن…";
+ await new Promise(r=>setTimeout(r,40));const HS=[];
+ for(let i=0;i<files.length;i++){const v=vote(HS,"num");if(v&&v.n>=2)break;const r1=await HC.readFile(files[i]);if(r1)HS.push(r1);if(i>=2&&!HS.length)break}
+ const vh=vote(HS,"num"),r=vh?vh.v:null;
+ if(r){st.h.houseCard=r.num;st.h.hcOcr=1;save();$("h_houseCard").value=r.num;m.className="msg ok";m.textContent="✓ قُرئ الرقم "+r.num+(vh.n>=2?" (مؤكَّد من صورتين)":"")+" — تأكد أنه يطابق البطاقة."}
  else{st.h.hcOcr=0;save();failMsg("houseCard");focusField("houseCard")}}
 
 /* ---------- الكاميرا والقص بإطار بمقاس البطاقة ---------- */
@@ -590,24 +609,77 @@ const MODES={id:{r:1.586,hint:"ضع الجهة الخلفية للبطاقة ا�
 let mode="id",stream=null,box=null;
 function frameBox(){const W=innerWidth,H=innerHeight,r=MODES[mode].r,fw=Math.min(W*0.92,(H-250)*r),fh=fw/r,l=(W-fw)/2,t=Math.max(80,(H-120-fh)/2);return{l,t,w:fw,h:fh}}
 function placeFrame(fid,gid,hid){box=frameBox();$(fid).style.cssText=`left:${box.l}px;top:${box.t}px;width:${box.w}px;height:${box.h}px`;$(gid).style.cssText=MODES[mode].g;$(hid).innerHTML=MODES[mode].hint;$(hid).style.top=Math.max(8,box.t-64)+"px"}
-function camStop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("camV").srcObject=null}
+function camStop(){clearInterval(tipT);tipT=null;torchOn=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("camV").srcObject=null;$("camTorch").hidden=true;$("camTorch").classList.remove("on");$("camTip").textContent="";$("camShot").disabled=false}
+/* ---------- التقاط متتابع: عدة لقطات خلال ثانية، ويُقرأ الأوضح أولاً ---------- */
+let tipT=null,torchOK=false,torchOn=false,prevSm=null,darkSeen=false;
+function guideRel(){const g={};MODES[mode].g.split(";").forEach(p=>{const[k,v]=p.split(":");if(k&&v)g[k.trim()]=parseFloat(v)/100});
+ let x0=g.left!=null?g.left:(g.right!=null&&g.width!=null?1-g.right-g.width:0),x1=g.width!=null?x0+g.width:(g.right!=null?1-g.right:1);
+ let y0=g.top!=null?g.top:(g.bottom!=null&&g.height!=null?1-g.bottom-g.height:0),y1=g.height!=null?y0+g.height:(g.bottom!=null?1-g.bottom:1);return{x0,x1,y0,y1}}
+function camGrab(maxSide,pad){const v=$("camV"),vw=v.videoWidth,vh=v.videoHeight;if(!vw)return null;
+ const W=v.clientWidth,H=v.clientHeight,s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2;
+ let sx=(box.l-box.w*pad-ox)/s,sy=(box.t-box.h*pad-oy)/s,sw=box.w*(1+2*pad)/s,sh=box.h*(1+2*pad)/s;
+ sx=Math.max(0,sx);sy=Math.max(0,sy);sw=Math.min(vw-sx,sw);sh=Math.min(vh-sy,sh);
+ const k=Math.min(1,maxSide/Math.max(sw,sh)),c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+ c.getContext("2d").drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);c.pad=pad;return c}
+/* درجة اللقطة داخل المستطيل الأصفر: الحدّة، والإضاءة، واللمعة */
+function measure(c){const g=guideRel(),p=c.pad||0,f=t=>(p+t)/(1+2*p);
+ const X=Math.floor(f(g.x0)*c.width),Y=Math.floor(f(g.y0)*c.height),Wd=Math.max(8,Math.floor((f(g.x1)-f(g.x0))*c.width)),Hd=Math.max(8,Math.floor((f(g.y1)-f(g.y0))*c.height));
+ const w=Math.min(320,Wd),h=Math.max(8,Math.round(Hd*w/Wd)),s=document.createElement("canvas");s.width=w;s.height=h;
+ const x=s.getContext("2d");x.drawImage(c,X,Y,Wd,Hd,0,0,w,h);const d=x.getImageData(0,0,w,h).data,gy=new Float32Array(w*h);
+ let sum=0,gl=0;for(let i=0,j=0;i<gy.length;i++,j+=4){const v=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;gy[i]=v;sum+=v;if(v>=254)gl++}
+ let lap=0;for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const i=yy*w+xx;lap+=Math.abs(4*gy[i]-gy[i-1]-gy[i+1]-gy[i-w]-gy[i+w])}
+ const mean=sum/gy.length,sharp=lap/((w-2)*(h-2)),glare=gl/gy.length;
+ const expo=Math.max(0.15,Math.min(1,(mean-25)/70))*(mean>220?0.6:1);
+ return{mean,sharp,glare,gy,w,h,k:Wd/w,score:sharp*expo*(1-Math.min(0.85,glare*4))}}
+/* دمج اللقطات في الإضاءة الضعيفة (مثل الوضع الليلي): محاذاة بالإزاحة ثم المتوسط */
+function stackFrames(list){const base=list[0],W=base.c.width,H=base.c.height,acc=new Float32Array(W*H*3);let n=0;
+ for(const it of list){if(it.c.width!==W||it.c.height!==H)continue;let bx=0,by=0,be=1e18;
+  const a=base.m,b=it.m,k=a.k;
+  for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){let e=0;for(let y=6;y<a.h-6;y+=2)for(let x=6;x<a.w-6;x+=2){const q=a.gy[y*a.w+x]-b.gy[(y+dy)*a.w+x+dx];e+=q*q}if(e<be){be=e;bx=dx;by=dy}}
+  const ox=Math.round(bx*k),oy=Math.round(by*k),d=it.c.getContext("2d").getImageData(0,0,W,H).data;
+  for(let y=0;y<H;y++){const sy=Math.min(H-1,Math.max(0,y+oy));for(let x=0;x<W;x++){const sx=Math.min(W-1,Math.max(0,x+ox)),j=(sy*W+sx)*4,o=(y*W+x)*3;acc[o]+=d[j];acc[o+1]+=d[j+1];acc[o+2]+=d[j+2]}}n++}
+ const c=document.createElement("canvas");c.width=W;c.height=H;c.pad=base.c.pad;const x=c.getContext("2d"),im=x.createImageData(W,H);
+ /* متوسط + رفع الإضاءة قليلاً */
+ let mx=1;for(let i=0;i<acc.length;i++)if(acc[i]/n>mx)mx=acc[i]/n;const gain=Math.min(2.2,235/mx);
+ for(let i=0,o=0;i<W*H;i++,o+=3){im.data[i*4]=Math.min(255,acc[o]/n*gain);im.data[i*4+1]=Math.min(255,acc[o+1]/n*gain);im.data[i*4+2]=Math.min(255,acc[o+2]/n*gain);im.data[i*4+3]=255}
+ x.putImageData(im,0,0);return c}
+const toFile=c=>new Promise(r=>c.toBlob(b=>r(b?new File([b],"card.jpg",{type:"image/jpeg"}):null),"image/jpeg",0.92));
+async function burst(){const sh=$("camShot");if(sh.disabled)return;sh.disabled=true;$("camTip").textContent="📸 ثبّت يدك…";
+ const out=[];let N=8;const t0=performance.now();
+ for(let i=0;i<N;i++){const c=camGrab(1800,0.05);if(c)out.push({c,m:measure(c)});
+  if(i===0&&performance.now()-t0>180)N=4;await new Promise(r=>setTimeout(r,90))}
+ if(!out.length){sh.disabled=false;return}
+ out.sort((a,b)=>b.m.score-a.m.score);
+ const dark=out[0].m.mean<75;let cands=out.slice(0,3).map(o=>o.c);
+ if(dark&&out.length>=3){try{cands.unshift(stackFrames(out.slice(0,4)))}catch(e){}}
+ const md=mode;camClose();
+ const files=(await Promise.all(cands.map(toFile))).filter(Boolean);files.dark=dark;
+ if(files.length)MODES[md].fn(files)}
+/* إرشاد حي أثناء فتح الكاميرا: عبارة واحدة في كل مرة */
+function camTips(){const c=camGrab(480,0.05);if(!c)return;const m=measure(c);let t="";
+ let mv=0;if(prevSm&&prevSm.length===m.gy.length){for(let i=0;i<m.gy.length;i+=3)mv+=Math.abs(m.gy[i]-prevSm[i]);mv/=m.gy.length/3}prevSm=m.gy;
+ if(m.mean<70){t="💡 الإضاءة ضعيفة — اقترب من ضوء"+(torchOK?" أو اضغط 🔦":"");darkSeen=true}
+ else if(m.glare>0.05)t="✋ على البطاقة لمعة — أمِلها قليلاً بعيداً عن الضوء";
+ else if(mv>14)t="✋ ثبّت يدك";
+ $("camTip").textContent=$("camShot").disabled?$("camTip").textContent:t;
+ if(torchOK&&(darkSeen||torchOn))$("camTorch").hidden=false}
+$("camTorch").onclick=async()=>{const tr=stream&&stream.getVideoTracks()[0];if(!tr)return;torchOn=!torchOn;
+ try{await tr.applyConstraints({advanced:[{torch:torchOn}]})}catch(e){torchOn=false}$("camTorch").classList.toggle("on",torchOn)};
 function camClose(fromPop){camStop();$("cam").className="";$("camErr").classList.remove("on");if(!fromPop&&history.state&&history.state.ov)history.back()}
 function openCam(md){mode=md;$("cam").className="on";placeFrame("camF","camG","camHint");history.pushState({ov:1},"");
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("camErr").classList.add("on");return}
  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}})
-  .then(s=>{if(!$("cam").classList.contains("on")){s.getTracks().forEach(t=>t.stop());return}stream=s;$("camV").srcObject=s;return $("camV").play()})
+  .then(s=>{if(!$("cam").classList.contains("on")){s.getTracks().forEach(t=>t.stop());return}stream=s;$("camV").srcObject=s;
+   const tr=s.getVideoTracks()[0],cp=tr&&tr.getCapabilities?tr.getCapabilities():{};torchOK=!!(cp&&cp.torch);darkSeen=false;prevSm=null;
+   if(cp&&cp.focusMode&&cp.focusMode.indexOf("continuous")>=0)tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{});
+   clearInterval(tipT);tipT=setInterval(camTips,700);return $("camV").play()})
   .catch(()=>{camStop();$("camErr").classList.add("on")})}
 addEventListener("resize",()=>{if($("cam").classList.contains("on"))placeFrame("camF","camG","camHint");if($("crop").classList.contains("on")){placeFrame("cropF","cropG","cropHint");cropFit()}});
 addEventListener("popstate",()=>{if($("cam").classList.contains("on"))camClose(true);if($("crop").classList.contains("on"))cropClose(true)});
 $("camX").onclick=()=>camClose();$("camErrX").onclick=()=>camClose();
 $("camFb").onclick=()=>{camClose();$("camIn").click()};
 $("camGal").onclick=()=>{camClose();setTimeout(()=>$("galIn").click(),120)};
-$("camShot").onclick=()=>{const v=$("camV"),vw=v.videoWidth,vh=v.videoHeight;if(!vw)return;
- const W=v.clientWidth,H=v.clientHeight,s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2,pad=0.05;
- let sx=(box.l-box.w*pad-ox)/s,sy=(box.t-box.h*pad-oy)/s,sw=box.w*(1+2*pad)/s,sh=box.h*(1+2*pad)/s;
- sx=Math.max(0,sx);sy=Math.max(0,sy);sw=Math.min(vw-sx,sw);sh=Math.min(vh-sy,sh);
- const c=document.createElement("canvas");c.width=Math.round(sw);c.height=Math.round(sh);c.getContext("2d").drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
- const md=mode;camClose();c.toBlob(b=>{if(b)MODES[md].fn(new File([b],"card.jpg",{type:"image/jpeg"}))},"image/jpeg",0.92)};
+$("camShot").onclick=()=>burst();
 /* القص: يحرّك المواطن الصورة بإصبع ويكبّرها بإصبعين حتى تدخل البطاقة في الإطار */
 let cimg=null,cs={s:1,x:0,y:0,rot:0},ptr=new Map(),pinch=null;
 function cropOpen(file,md){mode=md;const u=URL.createObjectURL(file),im=$("cropI");im.onload=()=>{cimg=im;$("crop").className="on";placeFrame("cropF","cropG","cropHint");cs.rot=0;cropFit();history.pushState({ov:1},"")};im.src=u}
@@ -695,6 +767,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   case"hcBtn":openCam("hc");break;
   case"prevBtn":preview();break;
   case"sendBtn":send();break;
+  case"clearForm":if((await modal("مسح كل ما كُتب في هذه الاستمارة والبدء من جديد؟",["امسح","إلغاء"]))!==0)break;clearTimeout(saveT);LS.set(DKEY,null);card=null;location.href=location.pathname+"?"+(K?"k="+K+"&":"")+"new=1";break;
   case"newBlank":clearTimeout(saveT);LS.set(DKEY,null);location.href=location.pathname+"?"+(K?"k="+K+"&":"")+"new=1";break;
   case"showRc":{const s=LS.get(RKEY)||[];if(s.length)showReceipt(s[s.length-1],false);break}
  }});
@@ -745,11 +818,12 @@ async function send(){
  const h=Object.assign({},st.h,fp?{famOffice:fp[1],famPage:fp[2],famRecord:fp[3],famSerial:fp[4]}:{});
  ["uniFail","famFail","job_o"].forEach(k=>delete h[k]);
  const M=liveMembers().map(m=>({name:clean(m.name),rel:m.rel||"",birth:m.birth||"",mother:clean(m.mother),job:clean(m.job)}));
- const payload={type:"census",v:2,data:{h,m:M,k:K||st.h.k||0,prevId:st.prevId||"",ua:navigator.userAgent.slice(0,120)},photos:card?[{name:"الجهة الخلفية للبطاقة.jpg",mime:"image/jpeg",b64:card.b64}]:[]};
+ const payload={type:"census",v:2,sid:st.sid,data:{h,m:M,k:K||st.h.k||0,prevId:st.prevId||"",ua:navigator.userAgent.slice(0,120)},photos:card?[{name:"الجهة الخلفية للبطاقة.jpg",mime:"image/jpeg",b64:card.b64}]:[]};
  const ov=document.createElement("div");ov.className="mask";ov.innerHTML='<div class="box" style="text-align:center">⏳ جارٍ الإرسال…<br>لا تغلق الصفحة.</div>';document.body.appendChild(ov);
- let r=null;try{const res=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});r=await res.json()}catch(err){r=null}
- ov.remove();
- if(!r||!r.ok){await say("لم يتم الإرسال. تأكد من الإنترنت ثم اضغط «📤 إرسال» مرة أخرى. ما كتبته محفوظ.");return}
+ let r=null,late=false;const ac=window.AbortController?new AbortController():null,tm=setTimeout(()=>{late=true;if(ac)ac.abort()},90000);
+ try{const res=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload),signal:ac?ac.signal:undefined});r=await res.json()}catch(err){r=null}
+ clearTimeout(tm);ov.remove();
+ if(!r||!r.ok){await say(late?"الإنترنت بطيء جداً ولم يصل الرد خلال دقيقة ونصف.\nاضغط «📤 إرسال» مرة أخرى؛ إن كانت الاستمارة قد وصلت فلن تتكرر. ما كتبته محفوظ.":"لم يتم الإرسال. تأكد من الإنترنت ثم اضغط «📤 إرسال» مرة أخرى. ما كتبته محفوظ.");return}
  const d=new Date(),pad=n=>String(n).padStart(2,"0");
  const rc={id:r.id,upd:r.upd||"",name:st.h.name,mukhtar:st.h.mukhtar||"",area:(st.h.curH||"")+(st.h.curM?" "+st.h.curM:""),date:d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate()),time:(d.getHours()%12||12)+":"+pad(d.getMinutes())+(d.getHours()<12?" ص":" م")};
  const all=LS.get(RKEY)||[];all.push(rc);LS.set(RKEY,all.slice(-20));
